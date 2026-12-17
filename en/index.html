@@ -611,6 +611,9 @@
             align-items: center;
         }
 
+        .about-content:not(:has(.about-image img)) { grid-template-columns: 1fr; max-width: 760px; }
+        .highlight-icon { flex: none; }
+
         .about-text h2 {
             font-size: 2.5rem;
             color: var(--dark);
@@ -1136,27 +1139,28 @@
     <section id="about" class="about">
         <div class="about-content">
             <div class="about-text">
-                <h2>Transforming the Digital Future of Companies</h2>
-                <p>I am passionate about technology with a clear vision: <strong>turning digital challenges into growth opportunities</strong>. My career has been forged leading complex projects and multidisciplinary teams in demanding environments.</p>
-                <p>As Director of Projects and Processes at Grupo G's España, I have demonstrated that the combination of <strong>strategic leadership, technical expertise, and innovative vision</strong> can generate extraordinary results.</p>
+                <h2>A business reason behind every euro</h2>
+                <p>My job is to make sure every euro spent on technology has <strong>a business reason behind it</strong>, and to say no when it doesn't.</p>
+                <p>I've learned that the problem is almost never technical. It's a question of judgement: what to prioritise, what not to automate yet, and which process to redesign before putting a system on top of it.</p>
+                <p>As <strong>Director of Projects and Processes at Grupo G's España</strong>, I speak the language of senior leadership and of technical teams, and my value lies in getting both to the same decision.</p>
                 <div class="about-highlights">
                     <div class="highlight-item">
                         <div class="highlight-icon">
                             <i class="fas fa-users-cog"></i>
                         </div>
-                        <span>Comprehensive management of teams with 20+ professionals</span>
+                        <span>Teams of 20+ professionals, aligned with the company's strategy</span>
                     </div>
                     <div class="highlight-item">
                         <div class="highlight-icon">
-                            <i class="fas fa-rocket"></i>
+                            <i class="fas fa-project-diagram"></i>
                         </div>
-                        <span>Implementation of solutions that drive business growth</span>
+                        <span>Integrated systems and standardised processes across departments</span>
                     </div>
                     <div class="highlight-item">
                         <div class="highlight-icon">
-                            <i class="fas fa-shield-alt"></i>
+                            <i class="fas fa-file-signature"></i>
                         </div>
-                        <span>Innovation recognized in cybersecurity by INCIBE</span>
+                        <span>An impartial view on suppliers and investments, before anything is signed</span>
                     </div>
                 </div>
             </div>
