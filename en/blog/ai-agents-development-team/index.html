@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI agents in a development team: what works and what doesn't | Guillermo Badía</title>
+    <meta name="description" content="What I have learned from using AI agents to review code before production: where they help, four real failures and the rules I added afterwards.">
+    <link rel="canonical" href="https://guillermobadia.com/en/blog/ai-agents-development-team/">
+    <link rel="alternate" hreflang="es" href="https://guillermobadia.com/blog/agentes-ia-equipo-desarrollo/">
+    <link rel="alternate" hreflang="en" href="https://guillermobadia.com/en/blog/ai-agents-development-team/">
+    <link rel="alternate" hreflang="x-default" href="https://guillermobadia.com/blog/agentes-ia-equipo-desarrollo/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="AI agents in a development team: what works and what doesn't">
+    <meta property="og:description" content="What I have learned from using AI agents to review code before production: where they help, four real failures and the rules I added afterwards.">
+    <meta property="og:url" content="https://guillermobadia.com/en/blog/ai-agents-development-team/">
+    <meta property="og:image" content="https://guillermobadia.com/img/og-guillermo-badia.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <style>
+        :root{--primary:#2563eb;--primary-dark:#1d4ed8;--secondary:#64748b;--dark:#1e293b;--light:#f1f5f9;--white:#fff}
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Segoe UI',system-ui,sans-serif;line-height:1.75;color:var(--dark);background:var(--white)}
+        .header{box-shadow:0 2px 10px rgba(0,0,0,.08)}
+        .nav-container{max-width:760px;margin:0 auto;padding:1rem;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+        .logo{font-size:1.2rem;font-weight:700;color:var(--primary);text-decoration:none}
+        .nav-container div a{color:var(--secondary);text-decoration:none;font-weight:600;margin-left:1rem}
+        main{max-width:760px;margin:3rem auto;padding:0 1rem;font-size:1.1rem}
+        h1{font-size:clamp(1.9rem,5vw,2.7rem);line-height:1.2;margin-bottom:.8rem}
+        .meta{color:var(--secondary);font-size:.95rem;margin-bottom:2rem}
+        h2{font-size:1.6rem;margin:2.6rem 0 .9rem}
+        h3{font-size:1.2rem;margin:1.7rem 0 .4rem}
+        p{margin-bottom:1.2rem}
+        ol{padding-left:1.4rem;margin-bottom:1.2rem}
+        li{margin-bottom:.5rem}
+        .cta{background:var(--light);border-radius:12px;padding:1.5rem;margin-top:2.5rem}
+        .cta p{margin:0}
+        a{color:var(--primary-dark)}
+        .footer{background:var(--dark);color:#cbd5e1;padding:1.8rem 1rem;text-align:center;font-size:.9rem;margin-top:3rem}
+        .footer a{color:#cbd5e1}
+    </style>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "AI agents in a development team: what works and what doesn't",
+  "description": "What I have learned from using AI agents to review code before production: where they help, four real failures and the rules I added afterwards.",
+  "image": "https://guillermobadia.com/img/og-guillermo-badia.png",
+  "inLanguage": "en",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "mainEntityOfPage": "https://guillermobadia.com/en/blog/ai-agents-development-team/",
+  "author": {
+    "@type": "Person",
+    "name": "Guillermo Badía Martí",
+    "url": "https://guillermobadia.com/"
+  }
+}
+    </script>
+</head>
+<body>
+    <header class="header">
+        <nav class="nav-container">
+            <a href="/en/" class="logo">Guillermo Badía</a>
+            <div><a href="/blog/">Blog (Spanish)</a><a href="/blog/agentes-ia-equipo-desarrollo/" hreflang="es">Español</a></div>
+        </nav>
+    </header>
+    <main>
+        <article>
+            <h1>AI agents in a development team: what works and what doesn't</h1>
+            <p class="meta">Guillermo Badía Martí, <time datetime="2026-12-17">17 December 2026</time></p>
+<p>One morning in September I approved a change for production. Less than a minute later, one of my AI agents sent it back for review. Nobody had asked it to: it found the change in a state it did not expect, and it “fixed” it.</p>
+<p>I use agents to review a development team's code before it reaches production. They read the change, look for errors and risks, and write a report. I keep them because they help. But their failures have taught me the most.</p>
+
+<h2>What works</h2>
+<p><strong>Reading every time, and reading everything.</strong> A person in a hurry skims the fifth change of the day. The agent reads it just as it read the first. It also opens the files nobody wants to open: the database scripts and the rollback plan.</p>
+<p><strong>Checking the code against the data.</strong> One of the best warnings was about a new validation. The code was correct, but it would have excluded active records that already existed. The data had to be updated before the release, and you could not see that from the code alone.</p>
+<p><strong>Reviewing only what changes.</strong> If you let it comment on the whole file, it fills the report with problems that have been there for years. Limited to the change, the report is readable.</p>
+
+<h2>What failed</h2>
+<h3>It reviewed a version that no longer existed</h3>
+<p>The agent passed a change after looking at an earlier copy. Meanwhile, the developer had pushed two more modifications. Since then, it checks for the latest version just before starting and records it in the report.</p>
+<h3>It undid a person's decision</h3>
+<p>This is the case I opened with, and it produced the most important rule: once a person has decided, the agent touches nothing. It can leave a comment, but it cannot change the status.</p>
+<h3>It overstated a problem</h3>
+<p>It flagged something as serious that was not, and the developer proved it. A reviewer that raises false alarms ends up ignored, so challenging a report has to be easy and normal.</p>
+<h3>It stopped without telling anyone</h3>
+<p>One day, access to the AI model failed and the reviews stopped. No alert arrived, because the alert was written by the same model that had gone down. We found out days later, with a change waiting. Now a simple program that uses no AI keeps watch.</p>
+
+<h2>What it really costs</h2>
+<p>When I measured my agents' usage, 91% of it was context: the instructions and history sent again on every run. The answers were only 8%.</p>
+<p>Switching to a cheaper model was the first thing that came to mind, and it was not the first thing to change. Look first at how often the agent runs and how much text it carries.</p>
+
+<h2>Where I would start today</h2>
+<ol>
+<li><strong>One specific task</strong>, with a result somebody can check.</li>
+<li><strong>Read-only at first.</strong> Let it report, but not change anything.</li>
+<li><strong>A person who decides</strong>, and an agent that cannot overrule them.</li>
+<li><strong>A monitor that does not depend on AI</strong>, so you know when it has stopped working.</li>
+<li><strong>Costs measured from day one.</strong></li>
+</ol>
+<p>An agent does not replace the reviewer. It takes away the repetitive part and leaves the part that needs judgement. If the reviewer also has to watch the agent, it only pays off when the limits are clear from the start.</p>
+        </article>
+        <div class="cta"><p>Thinking of doing something similar in your team? <a href="/en/contact.html">Get in touch</a>.</p></div>
+    </main>
+    <footer class="footer">
+        <p>&copy; 2026 Guillermo Badía Martí &middot; <a href="/en/">Home</a> &middot; <a href="/aviso-legal/">Aviso legal</a></p>
+    </footer>
+</body>
+</html>

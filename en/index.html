@@ -853,6 +853,27 @@
             color: var(--secondary);
         }
 
+        /* Novedades 2026 y plantillas */
+        .news + .skills { background: var(--white); }
+        .templates + .leadership { background: var(--white); }
+        .news, .templates { padding: 5rem 1rem; }
+        .news { background: var(--light); }
+        .templates { background: var(--light); }
+        .news-inner, .templates-inner { max-width: 1100px; margin: 0 auto; }
+        .news h2, .templates h2 { font-size: 2.5rem; color: var(--dark); text-align: center; margin-bottom: 1rem; }
+        .news-lead { color: var(--secondary); text-align: center; max-width: 700px; margin: 0 auto 3rem; font-size: 1.1rem; }
+        .news-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+        .news-card { background: var(--white); border-radius: 12px; padding: 2rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1); display: flex; flex-direction: column; }
+        .news-tag { color: var(--primary); font-size: 0.85rem; font-weight: 600; margin-bottom: 0.75rem; }
+        .news-card h3 { font-size: 1.3rem; color: var(--dark); margin-bottom: 0.75rem; }
+        .news-card p { color: var(--secondary); line-height: 1.7; margin-bottom: 1.25rem; }
+        .news-price { font-size: 1.8rem; font-weight: bold; color: var(--dark); margin-top: auto; margin-bottom: 1rem; }
+        .news-price small { font-size: 0.85rem; font-weight: 400; color: var(--secondary); }
+        .news-link { color: var(--primary-dark); font-weight: 600; margin-top: auto; }
+        .news-price + .news-link { margin-top: 0; background: var(--primary); color: var(--white); text-align: center; text-decoration: none; padding: 0.8rem 1.5rem; border-radius: 50px; }
+        .news-price + .news-link:hover { background: var(--primary-dark); }
+        @media (max-width: 768px) { .news h2, .templates h2 { font-size: 2rem; } }
+
         /* CTA section enhanced */
         .cta {
             background: linear-gradient(135deg, var(--dark) 0%, #0f172a 100%);
@@ -905,6 +926,7 @@
 
         .footer-links {
             display: flex;
+            flex-wrap: wrap;
             justify-content: center;
             gap: 2rem;
             margin-bottom: 2rem;
@@ -1144,6 +1166,27 @@
         </div>
     </section>
 
+    <section class="news" id="news">
+        <div class="news-inner">
+            <h2>New in 2026</h2>
+            <p class="news-lead">What I have worked on this year: AI agents with one specific job and a person who decides.</p>
+            <div class="news-grid">
+                <div class="news-card">
+                    <span class="news-tag">Artificial intelligence</span>
+                    <h3>Agents that review code before production</h3>
+                    <p>They read every change, look for errors and risks, and write a report. The decision to release still belongs to a person.</p>
+                    <a class="news-link" href="/en/blog/ai-agents-development-team/">What works and what doesn't</a>
+                </div>
+                <div class="news-card">
+                    <span class="news-tag">My own product</span>
+                    <h3>BelliA76, an AI switchboard for businesses</h3>
+                    <p>It answers calls and WhatsApp messages for businesses that run on appointments, checks the diary and books the slot. It always introduces itself as an automated assistant.</p>
+                    <a class="news-link" href="https://bellia76.com/" rel="noopener">Visit bellia76.com (in Spanish)</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <section class="skills">
         <div class="skills-header">
             <h2>Areas of Expertise</h2>
@@ -1199,6 +1242,34 @@
                     <span class="recognition-tag">Cybersecurity</span>
                     <span class="recognition-tag">Entrepreneurship</span>
                     <span class="recognition-tag">NextGenerationEU</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Precios y textos copiados de products.json: si cambian allí, cambiarlos aquí -->
+    <section class="templates" id="templates">
+        <div class="templates-inner">
+            <h2>Templates for running projects</h2>
+            <p class="news-lead">Eleven macro-free Excel templates for running projects and governing an IT portfolio.</p>
+            <div class="news-grid">
+                <div class="news-card">
+                    <h3>Project Management Pack</h3>
+                    <p>Six Excel templates to run a project end to end: project charter, Gantt plan, RAID log, RACI matrix, executive status report and lessons learned. Macro-free.</p>
+                    <div class="news-price">€39 <small>VAT included</small></div>
+                    <a class="news-link" href="/en/store/">View in the store</a>
+                </div>
+                <div class="news-card">
+                    <h3>IT Governance Pack</h3>
+                    <p>Five Excel templates for IT governance and portfolio management: committee minutes, portfolio dashboard, initiative scoring, change management and communication plan.</p>
+                    <div class="news-price">€49 <small>VAT included</small></div>
+                    <a class="news-link" href="/en/store/">View in the store</a>
+                </div>
+                <div class="news-card">
+                    <h3>Complete Suite</h3>
+                    <p>All eleven Excel templates: the project management pack and the IT governance pack together, at a discount over buying them separately.</p>
+                    <div class="news-price">€69 <small>VAT included</small></div>
+                    <a class="news-link" href="/en/store/">View in the store</a>
                 </div>
             </div>
         </div>

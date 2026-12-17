@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agentes de IA en un equipo de desarrollo: qué funciona y qué no | Guillermo Badía</title>
+    <meta name="description" content="Lo que he aprendido usando agentes de IA para revisar código antes de producción: dónde ayudan, cuatro fallos reales y las reglas que puse después.">
+    <link rel="canonical" href="https://guillermobadia.com/blog/agentes-ia-equipo-desarrollo/">
+    <link rel="alternate" hreflang="es" href="https://guillermobadia.com/blog/agentes-ia-equipo-desarrollo/">
+    <link rel="alternate" hreflang="en" href="https://guillermobadia.com/en/blog/ai-agents-development-team/">
+    <link rel="alternate" hreflang="x-default" href="https://guillermobadia.com/blog/agentes-ia-equipo-desarrollo/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Agentes de IA en un equipo de desarrollo: qué funciona y qué no">
+    <meta property="og:description" content="Lo que he aprendido usando agentes de IA para revisar código antes de producción: dónde ayudan, cuatro fallos reales y las reglas que puse después.">
+    <meta property="og:url" content="https://guillermobadia.com/blog/agentes-ia-equipo-desarrollo/">
+    <meta property="og:image" content="https://guillermobadia.com/img/og-guillermo-badia.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <style>
+        :root{--primary:#2563eb;--primary-dark:#1d4ed8;--secondary:#64748b;--dark:#1e293b;--light:#f1f5f9;--white:#fff}
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Segoe UI',system-ui,sans-serif;line-height:1.75;color:var(--dark);background:var(--white)}
+        .header{box-shadow:0 2px 10px rgba(0,0,0,.08)}
+        .nav-container{max-width:760px;margin:0 auto;padding:1rem;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+        .logo{font-size:1.2rem;font-weight:700;color:var(--primary);text-decoration:none}
+        .nav-container div a{color:var(--secondary);text-decoration:none;font-weight:600;margin-left:1rem}
+        main{max-width:760px;margin:3rem auto;padding:0 1rem;font-size:1.1rem}
+        h1{font-size:clamp(1.9rem,5vw,2.7rem);line-height:1.2;margin-bottom:.8rem}
+        .meta{color:var(--secondary);font-size:.95rem;margin-bottom:2rem}
+        h2{font-size:1.6rem;margin:2.6rem 0 .9rem}
+        h3{font-size:1.2rem;margin:1.7rem 0 .4rem}
+        p{margin-bottom:1.2rem}
+        ol{padding-left:1.4rem;margin-bottom:1.2rem}
+        li{margin-bottom:.5rem}
+        .cta{background:var(--light);border-radius:12px;padding:1.5rem;margin-top:2.5rem}
+        .cta p{margin:0}
+        a{color:var(--primary-dark)}
+        .footer{background:var(--dark);color:#cbd5e1;padding:1.8rem 1rem;text-align:center;font-size:.9rem;margin-top:3rem}
+        .footer a{color:#cbd5e1}
+    </style>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Agentes de IA en un equipo de desarrollo: qué funciona y qué no",
+  "description": "Lo que he aprendido usando agentes de IA para revisar código antes de producción: dónde ayudan, cuatro fallos reales y las reglas que puse después.",
+  "image": "https://guillermobadia.com/img/og-guillermo-badia.png",
+  "inLanguage": "es",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "mainEntityOfPage": "https://guillermobadia.com/blog/agentes-ia-equipo-desarrollo/",
+  "author": {
+    "@type": "Person",
+    "name": "Guillermo Badía Martí",
+    "url": "https://guillermobadia.com/"
+  }
+}
+    </script>
+</head>
+<body>
+    <header class="header">
+        <nav class="nav-container">
+            <a href="/" class="logo">Guillermo Badía</a>
+            <div><a href="/blog/">Blog</a><a href="/en/blog/ai-agents-development-team/" hreflang="en">English</a></div>
+        </nav>
+    </header>
+    <main>
+        <article>
+            <h1>Agentes de IA en un equipo de desarrollo: qué funciona y qué no</h1>
+            <p class="meta">Guillermo Badía Martí, <time datetime="2026-12-17">17 de diciembre de 2026</time></p>
+<p>Una mañana de septiembre aprobé un cambio para producción. Menos de un minuto después, uno de mis agentes de IA lo devolvió a revisión. Nadie se lo había pedido: encontró el cambio en un estado que no esperaba y lo «corrigió».</p>
+<p>Uso agentes para revisar el código de un equipo de desarrollo antes de que llegue a producción. Leen el cambio, buscan errores y riesgos y escriben un informe. Los mantengo porque ayudan. Pero lo que más me ha enseñado son sus fallos.</p>
+
+<h2>Lo que funciona</h2>
+<p><strong>Leer siempre, y leerlo todo.</strong> Una persona con prisa mira por encima el quinto cambio del día. El agente lo lee igual que el primero. También abre los ficheros que nadie quiere abrir: los scripts de base de datos y el plan para dar marcha atrás.</p>
+<p><strong>Cruzar el código con los datos.</strong> Uno de los mejores avisos fue sobre una validación nueva. El código era correcto, pero habría dejado fuera registros activos que ya existían. Faltaba actualizar los datos antes de publicar, y leyendo solo el código no se veía.</p>
+<p><strong>Revisar únicamente lo que cambia.</strong> Si le dejas opinar sobre todo el fichero, te llena el informe de problemas que llevan años ahí. Limitado al cambio, el informe se puede leer.</p>
+
+<h2>Lo que falló</h2>
+<h3>Revisó una versión que ya no existía</h3>
+<p>El agente dio por bueno un cambio mirando una copia anterior. Mientras tanto, el desarrollador había subido dos modificaciones más. Desde entonces, comprueba cuál es la última versión justo antes de empezar y la anota en el informe.</p>
+<h3>Deshizo la decisión de una persona</h3>
+<p>Es el caso del principio. La regla que salió de ahí es la más importante: si una persona ya ha decidido, el agente no toca nada. Puede dejar un comentario, pero no cambiar el estado.</p>
+<h3>Exageró un problema</h3>
+<p>Marcó como grave algo que no lo era, y el desarrollador lo demostró. Un revisor que da falsas alarmas acaba ignorado, así que discutirle un informe tiene que ser fácil y normal.</p>
+<h3>Se paró sin avisar</h3>
+<p>Un día falló el acceso al modelo de IA y las revisiones se detuvieron. No llegó ningún aviso, porque el aviso lo redactaba el mismo modelo que se había caído. Nos enteramos días después, con un cambio esperando. Ahora lo vigila un programa sencillo que no usa IA.</p>
+
+<h2>Lo que cuesta de verdad</h2>
+<p>Cuando medí el consumo de mis agentes, el 91&nbsp;% correspondía al contexto: las instrucciones y el historial que se les reenvían en cada pasada. Las respuestas eran solo el 8&nbsp;%.</p>
+<p>Cambiar a un modelo más barato era lo primero que se me ocurría, y no era lo primero que había que tocar. Antes conviene mirar cada cuánto se ejecuta el agente y cuánto texto arrastra.</p>
+
+<h2>Por dónde empezaría hoy</h2>
+<ol>
+<li><strong>Una tarea concreta</strong>, con un resultado que alguien pueda comprobar.</li>
+<li><strong>Solo lectura al principio.</strong> Que informe, pero que no cambie nada.</li>
+<li><strong>Una persona que decide</strong>, y un agente que no puede llevarle la contraria.</li>
+<li><strong>Un vigilante que no dependa de la IA</strong>, para saber cuándo ha dejado de funcionar.</li>
+<li><strong>El gasto medido desde el primer día.</strong></li>
+</ol>
+<p>Un agente no sustituye al revisor. Le quita la parte repetitiva y le deja la que exige criterio. Si además tiene que vigilar al agente, la cuenta solo sale cuando los límites están claros desde el principio.</p>
+        </article>
+        <div class="cta"><p>¿Estás pensando en hacer algo parecido en tu equipo? <a href="/es/contacto.html">Escríbeme</a>.</p></div>
+    </main>
+    <footer class="footer">
+        <p>&copy; 2026 Guillermo Badía Martí &middot; <a href="/">Inicio</a> &middot; <a href="/aviso-legal/">Aviso legal</a></p>
+    </footer>
+</body>
+</html>
