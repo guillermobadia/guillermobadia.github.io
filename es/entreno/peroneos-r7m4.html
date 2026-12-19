@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+    <title>Peroneos · Ejercicios de recuperación | Guillermo Badia</title>
+    <meta name="description" content="Programa personal de ejercicios para la tendinopatía de los peroneos.">
+
+    <!-- Página privada: no se enlaza desde el menú, no entra en el sitemap
+         y se pide explícitamente que no se indexe ni se siga. -->
+    <meta name="robots" content="noindex, nofollow, noarchive">
+    <meta name="googlebot" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+
+    <meta name="theme-color" content="#2563eb">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Peroneos">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../../css/ironman.css">
+    <style>
+        /* Variables y reset */
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #64748b;
+            --dark: #1e293b;
+            --light: #f1f5f9;
+            --white: #ffffff;
+            --success: #22c55e;
+            --warning: #eab308;
+            --error: #ef4444;
+            --font-main: 'Segoe UI', system-ui, sans-serif;
+            --transition: all 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--font-main);
+            line-height: 1.6;
+            color: var(--dark);
+            background: var(--light);
+        }
+
+        /* Header y navegación */
+        .header {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after { width: 100%; }
+        .nav-links a:hover { color: var(--primary); }
+
+        /* Dropdown menu */
+        .dropdown { position: relative; display: inline-block; }
+        .dropdown-toggle { cursor: pointer; padding-bottom: 20px !important; margin-bottom: -20px; }
+        .dropdown-toggle i { font-size: 0.8rem; margin-left: 0.25rem; transition: transform 0.3s; }
+        .dropdown:hover .dropdown-toggle i { transform: rotate(180deg); }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--white);
+            min-width: 220px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            z-index: 1000;
+            border-radius: 8px;
+            padding: 0.5rem 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+            margin-top: -5px;
+        }
+
+        .dropdown::before {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            height: 20px;
+            z-index: 999;
+        }
+
+        .dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; }
+
+        .dropdown-menu a {
+            color: var(--dark) !important;
+            padding: 0.75rem 1.5rem !important;
+            text-decoration: none;
+            display: block;
+            transition: background-color 0.3s;
+            white-space: nowrap;
+        }
+
+        .dropdown-menu a::after { display: none !important; }
+
+        .dropdown-menu a:hover {
+            background-color: var(--light);
+            color: var(--primary) !important;
+        }
+
+        .dropdown-menu a i {
+            margin-right: 0.5rem;
+            color: var(--primary);
+            width: 20px;
+            display: inline-block;
+        }
+
+        /* Mobile menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--dark);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            position: relative;
+            z-index: 1001;
+        }
+
+        .mobile-menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+            backdrop-filter: blur(3px);
+        }
+
+        .mobile-menu-overlay.active { opacity: 1; visibility: visible; }
+
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            max-width: 320px;
+            height: 100vh;
+            background: var(--white);
+            z-index: 1000;
+            padding: 2rem;
+            transition: right 0.3s ease;
+            overflow-y: auto;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .mobile-menu.active { right: 0; }
+
+        .mobile-menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            background: var(--white);
+            z-index: 1;
+        }
+
+        .mobile-menu-logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .mobile-menu-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--dark);
+            cursor: pointer;
+            padding: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .mobile-menu-close:hover { color: var(--primary); }
+
+        .mobile-menu-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            margin-top: 1rem;
+        }
+
+        .mobile-menu-links a {
+            font-size: 1.25rem;
+            color: var(--dark);
+            text-decoration: none;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+        }
+
+        .mobile-menu-links a i {
+            margin-right: 0.75rem;
+            width: 1.5rem;
+            text-align: center;
+            color: var(--primary);
+            transition: transform 0.3s;
+        }
+
+        .mobile-menu-links a:hover {
+            color: var(--primary);
+            background: rgba(37, 99, 235, 0.05);
+            padding-left: 0.5rem;
+        }
+
+        .mobile-menu-links a:hover i { transform: scale(1.1); }
+
+        .mobile-menu-section {
+            margin: 1rem 0;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            padding: 0.5rem 0;
+        }
+
+        .mobile-menu-section-title {
+            display: block;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--dark);
+            padding: 0.75rem 0;
+            margin-bottom: 0.5rem;
+        }
+
+        .mobile-menu-subitem {
+            padding-left: 2rem !important;
+            font-size: 1rem !important;
+            color: var(--secondary) !important;
+        }
+
+        .mobile-menu-subitem:hover { color: var(--primary) !important; }
+
+        /* Footer */
+        .footer {
+            background: var(--dark);
+            color: var(--white);
+            padding: 2rem 1rem;
+            text-align: center;
+            margin-top: 0;
+        }
+
+        @media (max-width: 768px) {
+            body.menu-open { overflow: hidden; }
+            .nav-links { display: none; }
+            .dropdown { display: none; }
+            .mobile-menu-btn { display: block !important; }
+        }
+        .pe-sec{max-width:900px;margin:0 auto 1.5rem}
+        .pe-box{background:var(--white);border-radius:14px;padding:1.4rem 1.5rem;box-shadow:0 2px 10px rgba(0,0,0,.06);margin-bottom:1.2rem}
+        .pe-box h2{font-size:1.3rem;margin-bottom:.6rem;color:var(--dark)}
+        .pe-box p,.pe-box li{color:#334155;margin-bottom:.5rem}
+        .pe-box ul{padding-left:1.2rem}
+        .pe-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:1.1rem}
+        .pe-card{background:var(--white);border-radius:14px;padding:1.3rem 1.4rem;box-shadow:0 2px 10px rgba(0,0,0,.06);border-top:4px solid var(--primary);break-inside:avoid}
+        .pe-top{display:flex;align-items:center;gap:.9rem;margin-bottom:.7rem}
+        .pe-num{flex:none;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+        .pe-top h3{font-size:1.2rem;line-height:1.2}
+        .pe-fase{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--secondary);font-weight:600}
+        .pe-ic{margin-left:auto;font-size:1.5rem;color:var(--primary);opacity:.8}
+        .pe-dose{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;background:var(--light);border-radius:8px;padding:.55rem .8rem;margin-bottom:.8rem;font-weight:600;font-size:.92rem}
+        .pe-dose i{color:var(--primary);margin-right:.25rem}
+        .pe-card p{margin-bottom:.55rem;color:#334155}
+        .pe-tip{border-left:3px solid var(--success);padding-left:.7rem}
+        .pe-err{border-left:3px solid var(--error);padding-left:.7rem}
+        .pe-sem{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+        .pe-sem div{border-radius:10px;padding:.8rem;font-size:.93rem}
+        .pe-v{background:#dcfce7}.pe-a{background:#fef9c3}.pe-r{background:#fee2e2}
+        .pe-sem b{display:block;margin-bottom:.25rem}
+        .pe-src li{font-size:.85rem}
+        .pe-note{font-size:.85rem;color:var(--secondary)}
+        @media(max-width:640px){.pe-sem{grid-template-columns:1fr}.pe-box,.pe-card{padding:1.1rem}}
+        @media print{
+          @page{size:A4;margin:12mm} html{font-size:12.5px}
+          .header,.mobile-menu,.mobile-menu-overlay,.footer,.mobile-menu-btn{display:none!important}
+          body.im-app{padding-top:0;background:#fff}
+          .im-hero{padding:1.2rem 1rem 1.4rem;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+          .im-hero h1{font-size:1.9rem;margin:.2rem 0 .4rem}
+          .pe-box,.pe-card{box-shadow:none;border:1px solid #e2e8f0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+          .pe-box{break-inside:avoid}
+          .im-main{padding-top:.8rem}
+        }
+    </style>
+</head>
+<body class="im-app">
+    <header class="header">
+        <nav class="nav-container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-code"></i>
+                GB
+            </a>
+            <div class="nav-links">
+                <a href="../experiencia.html">Experiencia</a>
+                <a href="../proyectos.html">Proyectos</a>
+                <a href="../habilidades.html">Habilidades</a>
+                <a href="../publicaciones.html">Publicaciones</a>
+                <div class="dropdown">
+                    <a href="#" class="dropdown-toggle">Utilidades <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="../herramientas/ean8-calculator-html.html"><i class="fas fa-barcode"></i> Generación EAN8</a>
+                        <a href="../herramientas/calculadora-interes-compuesto.html"><i class="fas fa-calculator"></i> Calculadora Interés Compuesto</a>
+                        <a href="../herramientas/simulador-hipoteca.html"><i class="fas fa-house-chimney"></i> Simulador de Hipoteca</a>
+                    </div>
+                </div>
+                <a href="../contacto.html">Contacto</a>
+            </div>
+            <button class="mobile-menu-btn" aria-label="Abrir menú">
+                <i class="fas fa-bars"></i>
+            </button>
+        </nav>
+    </header>
+
+    <div class="mobile-menu-overlay"></div>
+
+    <!-- OJO: esta página NO se lista aquí a propósito. Es privada, se llega solo por URL. -->
+    <div class="mobile-menu">
+        <div class="mobile-menu-header">
+            <a href="../index.html" class="mobile-menu-logo">
+                <i class="fas fa-code"></i> GB
+            </a>
+            <button class="mobile-menu-close" aria-label="Cerrar menú">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="mobile-menu-links">
+            <a href="../index.html"><i class="fas fa-home"></i> Inicio</a>
+            <a href="../experiencia.html"><i class="fas fa-briefcase"></i> Experiencia</a>
+            <a href="../proyectos.html"><i class="fas fa-project-diagram"></i> Proyectos</a>
+            <a href="../habilidades.html"><i class="fas fa-chart-bar"></i> Habilidades</a>
+            <a href="../publicaciones.html"><i class="fas fa-newspaper"></i> Publicaciones</a>
+            <div class="mobile-menu-section">
+                <span class="mobile-menu-section-title"><i class="fas fa-tools"></i> Utilidades</span>
+                <a href="../herramientas/ean8-calculator-html.html" class="mobile-menu-subitem"><i class="fas fa-barcode"></i> Generación EAN8</a>
+                <a href="../herramientas/calculadora-interes-compuesto.html" class="mobile-menu-subitem"><i class="fas fa-calculator"></i> Calculadora Interés Compuesto</a>
+                <a href="../herramientas/simulador-hipoteca.html" class="mobile-menu-subitem"><i class="fas fa-house-chimney"></i> Simulador de Hipoteca</a>
+            </div>
+            <a href="../contacto.html"><i class="fas fa-envelope"></i> Contacto</a>
+        </div>
+    </div>
+
+    <section class="im-hero">
+        <div class="im-hero-inner">
+            <div class="im-hero-eyebrow">Recuperación · Tobillo</div>
+            <h1>Tendinopatía de los peroneos</h1>
+            <p>Programa de ejercicios para cargar el tendón poco a poco y volver a correr sin recaídas.</p>
+        </div>
+    </section>
+
+    <main class="im-main">
+      <div class="pe-sec">
+        <div class="pe-box">
+          <h2>Qué le pasa al tendón</h2>
+          <p>Los dos tendones peroneos bajan por la cara externa de la pierna, rodean el maléolo externo (el hueso que sobresale por fuera del tobillo) y se insertan en el pie. Giran la planta hacia fuera y estabilizan el tobillo a cada paso, sobre todo en terreno irregular.</p>
+          <p>Una tendinopatía es un tendón al que se le ha pedido más de lo que podía asumir. No se arregla con reposo absoluto: se arregla <b>cargándolo de forma progresiva</b>, en el orden correcto.</p>
+        </div>
+
+        <div class="pe-box">
+          <h2>Cómo usar el programa</h2>
+          <ul>
+            <li><b>Fuerza</b> (ejercicios 2, 3 y 5): 2-3 días por semana, no seguidos. <b>Equilibrio</b>: 3-5 días.</li>
+            <li>Revisa cómo vas a las <b>6 semanas</b>. El programa completo dura <b>8-12 semanas</b> o más.</li>
+            <li>Cambia <b>una sola cosa cada vez</b>: peso, repeticiones, rango o terreno.</li>
+            <li>Mientras dure: corre en llano y reduce cuestas, caminos peraltados, montaña y cambios de dirección.</li>
+          </ul>
+        </div>
+
+        <div class="pe-box">
+          <h2>El semáforo de la mañana siguiente</h2>
+          <div class="pe-sem">
+            <div class="pe-v"><b>Verde: sigues</b>Molestia leve que a la mañana siguiente vuelve a su nivel habitual.</div>
+            <div class="pe-a"><b>Ámbar: bajas</b>Dolor, hinchazón o cojera peores al día siguiente. Reduce un 25-50 % y vuelve a subir poco a poco.</div>
+            <div class="pe-r"><b>Rojo: paras y consultas</b>Dolor agudo, chasquido o sensación de que el tendón se sale de sitio, el tobillo falla, adormecimiento o no puedes apoyar.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pe-sec pe-grid">
+<article class="pe-card">
+  <div class="pe-top"><span class="pe-num">1</span><div><div class="pe-fase">Fase 1 · opcional</div><h3>Eversión isométrica</h3></div><i class="fas fa-hand pe-ic" aria-hidden="true"></i></div>
+  <div class="pe-dose"><span><i class="fas fa-repeat"></i> 4-5 apoyos de 30-45 s</span><span><i class="fas fa-calendar-days"></i> Solo los días de más dolor</span></div>
+  <p><b>Cómo se hace.</b> Sentado, apoyas el borde exterior del pie contra la pata de una mesa o una pared. Empujas el pie hacia fuera sin moverlo, a un 50-70 % de tu fuerza, y mantienes. La rodilla y el muslo no se mueven.</p>
+  <p class="pe-tip"><b>Consejo.</b> Sirve para cargar el tendón cuando está muy irritado. En cuanto caminar no moleste, pasa a la eversión con banda: el efecto de los isométricos para calmar el dolor tiene poca base.</p>
+  <p class="pe-err"><b>Error típico.</b> Empujar girando la cadera en vez del pie.</p>
+</article>
+<article class="pe-card">
+  <div class="pe-top"><span class="pe-num">2</span><div><div class="pe-fase">Fase 2 · base</div><h3>Eversión con banda elástica</h3></div><i class="fas fa-arrows-left-right pe-ic" aria-hidden="true"></i></div>
+  <div class="pe-dose"><span><i class="fas fa-repeat"></i> 3 × 12-20, bajando en 3 s</span><span><i class="fas fa-calendar-days"></i> 2-3 días por semana, no seguidos</span></div>
+  <p><b>Cómo se hace.</b> Sentado con el talón apoyado. La banda rodea el antepié y la sujetas o atas hacia el lado contrario. Llevas la punta del pie hacia fuera girando la planta hacia fuera, despacio y en un rango cómodo. Vuelves contando tres.</p>
+  <p class="pe-tip"><b>Consejo.</b> Haz la mitad de las series con la punta del pie hacia abajo, como si pisaras un pedal: trabaja más el peroneo largo y en un ensayo ganó más fuerza que con el pie neutro (+41 % frente a +17 %). Para progresar: banda más dura o bajada más lenta. Alternativa: tumbado de lado con una tobillera lastrada, subiendo el borde exterior del pie.</p>
+  <p class="pe-err"><b>Error típico.</b> Rotar toda la pierna desde la cadera. Sujeta la rodilla con la mano para que no se mueva.</p>
+</article>
+<article class="pe-card">
+  <div class="pe-top"><span class="pe-num">3</span><div><div class="pe-fase">Fase 2 · base</div><h3>Elevación de talones</h3></div><i class="fas fa-shoe-prints pe-ic" aria-hidden="true"></i></div>
+  <div class="pe-dose"><span><i class="fas fa-repeat"></i> 3 × 8-15</span><span><i class="fas fa-calendar-days"></i> 2-3 días por semana</span></div>
+  <p><b>Cómo se hace.</b> De pie junto a una encimera. Subes todo lo que controles y bajas despacio, con el peso repartido entre el lado del dedo gordo y el del meñique.</p>
+  <p class="pe-tip"><b>Consejo.</b> Orden: dos pies (empieza en 3 × 25) → un pie → un pie en el borde de un escalón → un pie con mochila o mancuerna. Cambia de nivel cuando el anterior no moleste al día siguiente.</p>
+  <p class="pe-err"><b>Error típico.</b> Dejar que el tobillo se vaya hacia fuera al subir y cargar solo el borde exterior.</p>
+</article>
+<article class="pe-card">
+  <div class="pe-top"><span class="pe-num">4</span><div><div class="pe-fase">Fase 2 · base</div><h3>Equilibrio a una pierna</h3></div><i class="fas fa-person pe-ic" aria-hidden="true"></i></div>
+  <div class="pe-dose"><span><i class="fas fa-repeat"></i> 3 × 30-60 s por pierna</span><span><i class="fas fa-calendar-days"></i> 3-5 días por semana</span></div>
+  <p><b>Cómo se hace.</b> Sobre una pierna en suelo firme, con la rodilla un poco flexionada y la base del dedo gordo bien apoyada. Ten una encimera cerca para recuperar el equilibrio si hace falta.</p>
+  <p class="pe-tip"><b>Consejo.</b> Truco: pon una moneda bajo la base del dedo gordo y no la sueltes. Progresión: alcances en tres direcciones con la otra pierna → peso muerto a una pierna → superficie blanda (cojín o esterilla doblada). Es lo que más respaldo tiene para la estabilidad del tobillo.</p>
+  <p class="pe-err"><b>Error típico.</b> Dejar que el tobillo ruede hacia fuera para no caerte.</p>
+</article>
+<article class="pe-card">
+  <div class="pe-top"><span class="pe-num">5</span><div><div class="pe-fase">Fase 3 · capacidad</div><h3>Subir y bajar escalón</h3></div><i class="fas fa-stairs pe-ic" aria-hidden="true"></i></div>
+  <div class="pe-dose"><span><i class="fas fa-repeat"></i> 2-3 × 8-12 por pierna</span><span><i class="fas fa-calendar-days"></i> 2-3 días por semana</span></div>
+  <p><b>Cómo se hace.</b> Frente a un escalón bajo con barandilla cerca. Apoyas el pie de trabajo entero, subes sin impulsarte con la pierna de atrás y bajas despacio, con la rodilla alineada con el pie.</p>
+  <p class="pe-tip"><b>Consejo.</b> Progresión: bajada lateral → bajada hacia delante → escalón más alto → con peso. Un solo cambio cada vez.</p>
+  <p class="pe-err"><b>Error típico.</b> Bajar dejándote caer o con la rodilla hacia dentro.</p>
+</article>
+<article class="pe-card">
+  <div class="pe-top"><span class="pe-num">6</span><div><div class="pe-fase">Todos los días</div><h3>Caminar o bici en llano</h3></div><i class="fas fa-person-biking pe-ic" aria-hidden="true"></i></div>
+  <div class="pe-dose"><span><i class="fas fa-repeat"></i> 10-20 min, ampliando 2-5 min</span><span><i class="fas fa-calendar-days"></i> La mayoría de días</span></div>
+  <p><b>Cómo se hace.</b> Caminar o pedalear a un ritmo que puedas repetir sin que el tobillo empeore después. Terreno llano y predecible.</p>
+  <p class="pe-tip"><b>Consejo.</b> Cuando aguantes 30 minutos sin empeorar al día siguiente, añade una sola cosa cada vez: velocidad, cuestas o terreno irregular.</p>
+  <p class="pe-err"><b>Error típico.</b> Volver de golpe a cuestas, montaña o caminos peraltados.</p>
+</article>
+<article class="pe-card">
+  <div class="pe-top"><span class="pe-num">7</span><div><div class="pe-fase">Fase 4 · solo para volver a correr</div><h3>Vuelta al impacto</h3></div><i class="fas fa-person-running pe-ic" aria-hidden="true"></i></div>
+  <div class="pe-dose"><span><i class="fas fa-repeat"></i> Saltitos 3 × 20-30 → saltos 3 × 10</span><span><i class="fas fa-calendar-days"></i> 2 días por semana</span></div>
+  <p><b>Cómo se hace.</b> Saltitos sobre los dos pies en el sitio, rebotando con el tobillo → saltitos a un pie → saltos adelante y laterales sobre una línea → alternar trote y caminata.</p>
+  <p class="pe-tip"><b>Consejo.</b> Empieza solo cuando cumplas esto: 30 minutos de caminata rápida y escaleras sin empeorar al día siguiente, y 20 elevaciones de talón a una pierna bien controladas.</p>
+  <p class="pe-err"><b>Error típico.</b> Empezar con chasquidos o con sensación de que el tobillo falla.</p>
+</article>
+      </div>
+
+      <div class="pe-sec">
+        <div class="pe-box">
+          <h2>Lo que dice la evidencia</h2>
+          <ul>
+            <li>No hay un protocolo validado solo para los peroneos. El consenso internacional ESSKA-AFAS recomienda tratamiento conservador, no inmovilizar y cargar en cuanto no duela. Su nivel de evidencia es el más bajo: opinión de expertos.</li>
+            <li>Las dosis se toman de la tendinopatía de Aquiles (12 semanas de carga lenta y pesada, o excéntricos) y de los estudios de tobillo inestable (banda elástica y equilibrio).</li>
+            <li>Trabajar la eversión con la punta del pie hacia abajo ganó más fuerza que con el pie neutro, en 52 hombres con tobillo inestable.</li>
+            <li>El trabajo de equilibrio mejora la función del tobillo (metaanálisis de 20 ensayos y 682 personas).</li>
+            <li>Si tras 3 meses de trabajo constante no mejora, toca reevaluar con el médico o el fisioterapeuta. Las ondas de choque son la opción que el consenso contempla en ese punto; el PRP, no.</li>
+          </ul>
+          <p class="pe-note">Este programa complementa, no sustituye, lo que te indiquen tu médico y tu fisioterapeuta.</p>
+        </div>
+
+        <div class="pe-box pe-src">
+          <h2>Fuentes</h2>
+          <ul>
+            <li>van Dijk PAD et al. Consenso ESSKA-AFAS sobre patología de los tendones peroneos. <i>Knee Surg Sports Traumatol Arthrosc</i>, 2018 (PMID 29767272).</li>
+            <li>Ko D, Choi Y, Lee K. Eversión en flexión plantar frente a neutra en inestabilidad crónica de tobillo. <i>Healthcare (Basel)</i>, 2024 (PMID 38470658).</li>
+            <li>Beyer R et al. Carga lenta y pesada frente a excéntricos en tendinopatía de Aquiles. <i>Am J Sports Med</i>, 2015 (PMID 26018970).</li>
+            <li>Physio Learning, «Peroneal tendinopathy: exercises and return to running»; E3 Rehab, «Peroneal Tendinopathy»; J. Swisher, MD, «Peroneal Tendinopathy Exercises».</li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Guillermo Badia. Todos los derechos reservados.</p>
+    </footer>
+
+    <footer class="footer">
+        <p>&copy; 2024 Guillermo Badia. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            var mobileMenu = document.querySelector('.mobile-menu');
+            var mobileMenuClose = document.querySelector('.mobile-menu-close');
+            var overlay = document.querySelector('.mobile-menu-overlay');
+            var body = document.body;
+
+            function openMenu() {
+                mobileMenu.classList.add('active');
+                overlay.classList.add('active');
+                body.classList.add('menu-open');
+            }
+            function closeMenu() {
+                mobileMenu.classList.remove('active');
+                overlay.classList.remove('active');
+                body.classList.remove('menu-open');
+            }
+            if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', function(e) { e.preventDefault(); e.stopPropagation(); openMenu(); });
+            if (mobileMenuClose) mobileMenuClose.addEventListener('click', function(e) { e.preventDefault(); e.stopPropagation(); closeMenu(); });
+            if (overlay) overlay.addEventListener('click', closeMenu);
+            document.querySelectorAll('.mobile-menu-links a').forEach(function(link) {
+                link.addEventListener('click', closeMenu);
+            });
+        });
+    </script>
+</body>
+</html>
