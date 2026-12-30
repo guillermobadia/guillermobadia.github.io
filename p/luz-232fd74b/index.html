@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Calculadora luz</title>
+<style>
+:root{--b:#1d4ed8;--g:#15803d;--r:#b91c1c;--m:#6b7280;--bg:#f8fafc}
+*{box-sizing:border-box}body{font-family:-apple-system,system-ui,sans-serif;margin:0;background:var(--bg);color:#111;font-size:15px}
+main{max-width:1100px;margin:auto;padding:12px}
+h1{font-size:20px;margin:6px 0}h2{font-size:16px;margin:18px 0 6px}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:10px;margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px}
+label{display:flex;justify-content:space-between;align-items:center;gap:6px;margin:3px 0;font-size:14px}
+input[type=number]{width:96px;padding:5px;font-size:15px;border:1px solid #cbd5e1;border-radius:6px;text-align:right}
+select{padding:5px;font-size:15px}
+.of h3{margin:0 0 4px;font-size:15px}
+.tot{font-size:22px;font-weight:700}.sub{color:var(--m);font-size:13px}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:4px 6px;border-bottom:1px solid #eee;text-align:right}th:first-child,td:first-child{text-align:left}
+th{background:#f1f5f9;position:sticky;top:0}
+.best{outline:2px solid var(--g)}.neg{color:var(--g)}.lost{color:var(--r)}
+.scroll{overflow-x:auto}.note{font-size:12px;color:var(--m)}
+.pill{display:inline-block;padding:1px 7px;border-radius:9px;background:#e0e7ff;font-size:12px}
+</style>
+</head>
+<body><main>
+<h1>Calculadora de factura de luz</h1>
+<div class="sub">Consumos reales mes a mes. Importes con impuestos (IEE 5,11 % + IVA 21 %), bono social y alquiler de contador incluidos.</div>
+
+<div class="card grid">
+ <div>
+  <label>Datos de consumo <select id="year"><option value="y26">dic 2025 - nov 2026</option><option value="y25">ene - dic 2025</option></select></label>
+  <label>Potencia contratada punta (kW) <input type="number" id="kw1" step="0.05" value="4.4"></label>
+  <label>Potencia contratada valle (kW) <input type="number" id="kw2" step="0.05" value="3.8"></label>
+ </div>
+ <div>
+  <label>Batería física <select id="bat"><option value="0">No</option><option value="1">Sí</option></select></label>
+  <label>Capacidad útil (kWh) <input type="number" id="cap" step="0.5" value="9"></label>
+  <label>Rendimiento ida y vuelta <input type="number" id="eff" step="0.01" value="0.9"></label>
+ </div>
+ <div>
+  <label>Año de contrato (cuota monedero) <select id="anyo"><option value="1">1.º año (gratis)</option><option value="2">2.º año en adelante</option></select></label>
+  <div class="note">Sin monedero, la compensación de excedentes no puede pasar del coste de la energía del mes: lo que sobra se pierde (en rojo).</div>
+ </div>
+</div>
+
+<h2>Ofertas <span class="sub">(todo editable; precios sin impuestos)</span></h2>
+<div id="offers" class="grid"></div>
+
+<h2>Comparativa anual</h2>
+<div class="card scroll"><table id="sum"></table></div>
+<div class="card" id="be"></div>
+
+<h2>Detalle mes a mes <select id="det"></select></h2>
+<div class="card scroll"><table id="month"></table></div>
+
+<p class="note">Modelo: potencia = kW × €/kW·día × días (punta y valle se pagan todos los días). Energía = kWh comprados × precio (tarifa plana). Con monedero/Solar Cloud, el excedente no compensado pasa a saldo y descuenta meses siguientes, potencia incluida. Batería: cada día traslada min(excedente × rendimiento, 95 % de la compra, capacidad). Los meses usan medias; los días nublados la batería rinde algo menos. Es una estimación, no la factura oficial.</p>
+</main>
+<script>
+const IEE=1.0511269632,IVA=1.21,BONO=0.024688,CONT=0.02663;
+const D=[31,28,31,30,31,30,31,31,30,31,30,31];
+const DATA={
+ y25:{m:['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'],
+  red:[246.41,185,233.83,133.29,130.03,130.12,152.32,240.43,154.35,194.24,208.77,296.68],
+  vert:[201.38,274.58,390.33,674.62,752.94,640.47,539.48,490.03,488.61,331.57,240.68,89.34]},
+ y26:{m:['Dic','Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov'],
+  red:[322,308,217,231,162,148,175,339,287,188,167,198],
+  vert:[150,150,254.93,409.63,660.4,715.57,652.48,440.22,471.86,483.32,330,197.19]}
+};
+// días por mes según el orden de cada serie
+const DAYS={y25:D,y26:[31,31,28,31,30,31,30,31,31,30,31,30]};
+const OFFERS=[
+ {id:'ibc',n:'Iberdrola contraoferta',p1:0.119151,p2:0.058877,e:0.109,x:0.05,w:1,cuota:0,otros:0,desc:40,note:'Potencia sin confirmar: pon la que te digan. Monedero = Solar Cloud.'},
+ {id:'gan',n:'Gana 24 h',p1:0.099,p2:0.099,e:0.149,x:0.06,w:1,cuota:0.07,otros:0.002699,desc:0,note:'Contrato firmado el 28/12. Desistir hasta el 11/01.'},
+ {id:'iba',n:'Iberdrola actual (renovado 09/10)',p1:0.119151,p2:0.058877,e:0.149,x:0.03,w:0,cuota:0,otros:0,desc:0,note:'Factura de noviembre.'},
+ {id:'nat',n:'Naturgy Por Uso Luz',p1:44.905812/365,p2:22.470288/365,e:0.148,x:0.06,w:0,cuota:0,otros:0,desc:0,note:'Oferta hasta 31/12.'}
+];
+const F=[['p1','Potencia punta €/kW·día',0.0001],['p2','Potencia valle €/kW·día',0.0001],['e','Energía €/kWh',0.001],['x','Excedente €/kWh',0.005],['otros','Otros cargos €/kWh',0.0001],['cuota','Cuota monedero €/día (2.º año+)',0.01],['desc','Regalo/descuento €/año',5]];
+const $=id=>document.getElementById(id);
+function renderOffers(){
+ $('offers').innerHTML=OFFERS.map((o,i)=>`<div class="card of" id="c_${o.id}"><h3>${o.n}</h3>
+ ${F.map(([k,l,s])=>`<label>${l}<input type="number" step="${s}" data-i="${i}" data-k="${k}" value="${+o[k].toFixed(6)}"></label>`).join('')}
+ <label>Monedero / batería virtual<select data-i="${i}" data-k="w"><option value="1"${o.w?' selected':''}>Sí</option><option value="0"${o.w?'':' selected'}>No</option></select></label>
+ <div class="note">${o.note}</div></div>`).join('');
+ $('det').innerHTML=OFFERS.map((o,i)=>`<option value="${i}">${o.n}</option>`).join('');
+}
+function serie(){
+ const y=DATA[$('year').value],d=DAYS[$('year').value];
+ let red=[...y.red],vert=[...y.vert];
+ if($('bat').value==='1'){const cap=+$('cap').value,ef=+$('eff').value;
+  for(let i=0;i<12;i++){const s=Math.min(vert[i]*ef,red[i]*0.95,cap*d[i]);red[i]-=s;vert[i]-=s/ef;}}
+ return {m:y.m,d,red,vert};
+}
+function calc(o,S){
+ const kw1=+$('kw1').value,kw2=+$('kw2').value,y2=$('anyo').value==='2';
+ let saldo=0,lost=0,tot=0;const rows=[];
+ for(let i=0;i<12;i++){
+  const d=S.d[i],pw=(kw1*o.p1+kw2*o.p2)*d,en=S.red[i]*(o.e+o.otros),c=S.vert[i]*o.x;
+  const cuota=(o.w&&y2)?o.cuota*d*IVA:0;let f,comp,usoS=0,perd=0;
+  if(o.w){f=((pw+en+BONO*d)*IEE+CONT*d)*IVA+cuota;comp=c*IEE*IVA;saldo+=comp;usoS=Math.min(saldo,f);f-=usoS;saldo-=usoS;}
+  else{const u=Math.min(c,en);perd=(c-u)*IEE*IVA;lost+=perd;comp=u*IEE*IVA;f=((pw+en-u+BONO*d)*IEE+CONT*d)*IVA;}
+  tot+=f;rows.push({m:S.m[i],red:S.red[i],vert:S.vert[i],pw:pw*IEE*IVA,en:en*IEE*IVA,comp,perd,cuota,f,saldo});
+ }
+ tot-=o.desc;
+ return {tot,lost,saldo,rows};
+}
+const e0=v=>v.toLocaleString('es-ES',{maximumFractionDigits:0}),e2=v=>v.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2});
+function run(){
+ const S=serie(),R=OFFERS.map(o=>calc(o,S));const min=Math.min(...R.map(r=>r.tot));
+ $('sum').innerHTML='<tr><th>Oferta</th><th>€/año</th><th>€/mes medio</th><th>vs. mejor</th><th>Excedente perdido</th><th>Saldo al final</th></tr>'+
+  OFFERS.map((o,i)=>`<tr${R[i].tot===min?' style="font-weight:700;color:#15803d"':''}><td>${o.n}</td><td>${e0(R[i].tot)}</td><td>${e0(R[i].tot/12)}</td><td>${R[i].tot===min?'mejor':'+'+e0(R[i].tot-min)}</td><td class="lost">${R[i].lost?e0(R[i].lost):'-'}</td><td>${o.w?e0(R[i].saldo):'-'}</td></tr>`).join('');
+ OFFERS.forEach((o,i)=>$('c_'+o.id).classList.toggle('best',R[i].tot===min));
+ // punto de equilibrio: potencia (igual en punta y valle) de la contraoferta que iguala a Gana
+ const g=R[1].tot;let lo=0,hi=0.5;
+ for(let k=0;k<50;k++){const mid=(lo+hi)/2;const t=calc({...OFFERS[0],p1:mid,p2:mid},S).tot;if(t<g)lo=mid;else hi=mid;}
+ const kw1=+$('kw1').value,kw2=+$('kw2').value;
+ let lo2=0,hi2=0.5;for(let k=0;k<50;k++){const mid=(lo2+hi2)/2;const t=calc({...OFFERS[0],p1:mid,p2:OFFERS[0].p2},S).tot;if(t<g)lo2=mid;else hi2=mid;}
+ $('be').innerHTML=`<b>Para la llamada:</b> la contraoferta de Iberdrola empata con Gana si la potencia es <b>${lo.toFixed(4)} €/kW·día</b> en punta y valle (igual en las dos), o si la punta es <b>${lo2.toFixed(4)}</b> manteniendo la valle en ${OFFERS[0].p2.toFixed(4)}. Por debajo, gana Iberdrola. <span class="sub">Equivale a ${e0(lo*365)} €/kW·año.</span><br><span class="sub">Diferencia ahora: Iberdrola contraoferta ${e0(R[0].tot)} € vs Gana ${e0(g)} € → ${R[0].tot<g?'Iberdrola ahorra '+e0(g-R[0].tot):'Gana ahorra '+e0(R[0].tot-g)} €/año.</span>`;
+ const i=+$('det').value||0,r=R[i];
+ $('month').innerHTML='<tr><th>Mes</th><th>Compra kWh</th><th>Vertido kWh</th><th>Potencia €</th><th>Energía €</th><th>Compensación €</th><th>Perdido €</th><th>Cuota €</th><th>Factura €</th><th>Saldo €</th></tr>'+
+  r.rows.map(x=>`<tr><td>${x.m}</td><td>${e0(x.red)}</td><td>${e0(x.vert)}</td><td>${e2(x.pw)}</td><td>${e2(x.en)}</td><td class="neg">-${e2(x.comp)}</td><td class="lost">${x.perd?e2(x.perd):''}</td><td>${x.cuota?e2(x.cuota):''}</td><td><b>${e2(x.f)}</b></td><td>${OFFERS[i].w?e2(x.saldo):''}</td></tr>`).join('')+
+  `<tr><td><b>Total</b></td><td>${e0(r.rows.reduce((a,x)=>a+x.red,0))}</td><td>${e0(r.rows.reduce((a,x)=>a+x.vert,0))}</td><td>${e2(r.rows.reduce((a,x)=>a+x.pw,0))}</td><td>${e2(r.rows.reduce((a,x)=>a+x.en,0))}</td><td></td><td class="lost">${r.lost?e2(r.lost):''}</td><td></td><td><b>${e2(r.rows.reduce((a,x)=>a+x.f,0))}</b>${OFFERS[i].desc?'<br><span class="sub">-'+OFFERS[i].desc+' regalo</span>':''}</td><td></td></tr>`;
+}
+document.addEventListener('input',ev=>{const t=ev.target;if(t.dataset.k){OFFERS[+t.dataset.i][t.dataset.k]=+t.value;}run();});
+document.addEventListener('change',ev=>{const t=ev.target;if(t.dataset.k){OFFERS[+t.dataset.i][t.dataset.k]=+t.value;}run();});
+renderOffers();run();
+</script>
+</body></html>
