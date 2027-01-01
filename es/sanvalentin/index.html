@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Declaración jugable de San Valentín: un videojuego para tu pareja | Guillermo Badia</title>
+    <meta name="description" content="Regala un minijuego de 35 segundos con vuestros nombres, tu mensaje y, si quieres, vuestra foto. Enlace privado en menos de 24 h. Desde 6,99 €, IVA incluido.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://guillermobadia.com/es/sanvalentin/">
+    <meta property="og:title" content="Le he hecho un videojuego a mi pareja por San Valentín">
+    <meta property="og:description" content="Minijuego personalizado con vuestros nombres, tu mensaje y vuestra foto. Enlace privado en menos de 24 h. Desde 6,99 €.">
+    <meta property="og:url" content="https://guillermobadia.com/es/sanvalentin/">
+    <meta property="og:type" content="product">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:image" content="https://guillermobadia.com/es/sanvalentin/final.jpg">
+    <meta name="theme-color" content="#1c0f33">
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Product","name":"Declaración jugable de San Valentín",
+     "description":"Minijuego de 35 segundos personalizado con dos nombres, un mensaje final y foto opcional, entregado como enlace privado.",
+     "image":"https://guillermobadia.com/es/sanvalentin/final.jpg","brand":{"@type":"Person","name":"Guillermo Badia"},
+     "offers":[{"@type":"Offer","name":"Sin foto","price":"6.99","priceCurrency":"EUR","url":"https://guillermobadia.com/es/sanvalentin/"},
+               {"@type":"Offer","name":"Con foto","price":"9.99","priceCurrency":"EUR","url":"https://guillermobadia.com/es/sanvalentin/"}]}
+    </script>
+    <style>
+        :root { --rojo:#d7263d; --rojo2:#b01d31; --noche:#1c0f33; --vino:#5a2153; --rosa:#ffe3ec; --texto:#2b1a2e; --gris:#6b5b6e; --font:'Segoe UI',system-ui,sans-serif; }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family:var(--font); color:var(--texto); background:#fff8fa; line-height:1.6; }
+        a { color:var(--rojo); }
+        .wrap { max-width:1040px; margin:0 auto; padding:0 20px; }
+        header.top { background:var(--noche); }
+        header.top .wrap { display:flex; justify-content:space-between; align-items:center; height:56px; }
+        header.top a { color:#fff; text-decoration:none; font-weight:700; }
+        header.top a.sec { font-weight:400; opacity:.8; font-size:.95rem; }
+        .hero { background:linear-gradient(160deg,var(--noche),var(--vino) 60%,#c2466b); color:#fff; padding:48px 0 56px; }
+        .hero .wrap { display:grid; grid-template-columns:1.2fr .8fr; gap:40px; align-items:center; }
+        .kicker { display:inline-block; background:rgba(255,255,255,.14); border-radius:20px; padding:4px 14px; font-size:.85rem; margin-bottom:14px; }
+        h1 { font-size:clamp(2rem,5vw,3rem); line-height:1.1; margin-bottom:16px; }
+        .hero p.lead { font-size:1.15rem; opacity:.93; max-width:34em; }
+        .cta { display:inline-block; background:#fff; color:var(--rojo); font-weight:800; padding:14px 28px; border-radius:40px; text-decoration:none; margin:22px 12px 0 0; box-shadow:0 6px 0 rgba(0,0,0,.2); border:0; font-size:1.05rem; cursor:pointer; font-family:inherit; }
+        .cta.ghost { background:transparent; color:#fff; border:2px solid rgba(255,255,255,.7); box-shadow:none; }
+        .precio-hero { margin-top:16px; font-size:.95rem; opacity:.85; }
+        .movil { position:relative; width:280px; height:520px; margin:0 auto; border-radius:36px; background:#0d0714; padding:12px; box-shadow:0 30px 60px rgba(0,0,0,.45); }
+        .movil img, .movil iframe { width:100%; height:100%; border:0; border-radius:26px; display:block; object-fit:cover; background:var(--noche); }
+        .movil .jugar { position:absolute; left:50%; bottom:34px; transform:translateX(-50%); white-space:nowrap; margin:0; }
+        section { padding:56px 0; }
+        h2 { font-size:clamp(1.5rem,3.5vw,2rem); margin-bottom:22px; color:var(--noche); }
+        .pasos { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+        .paso { background:#fff; border-radius:18px; padding:22px; box-shadow:0 4px 18px rgba(90,33,83,.08); }
+        .paso b { display:block; font-size:2rem; color:var(--rojo); line-height:1; margin-bottom:8px; }
+        ul.lista { list-style:none; display:grid; grid-template-columns:1fr 1fr; gap:10px 30px; }
+        ul.lista li::before { content:"❤ "; color:var(--rojo); }
+        .precios { display:grid; grid-template-columns:1fr 1fr; gap:20px; max-width:720px; }
+        .plan { background:#fff; border-radius:18px; padding:24px; border:2px solid transparent; box-shadow:0 4px 18px rgba(90,33,83,.08); }
+        .plan.dest { border-color:var(--rojo); }
+        .plan .eur { font-size:2.2rem; font-weight:800; color:var(--rojo); }
+        .plan small { color:var(--gris); }
+        form.pedido { background:#fff; border-radius:20px; padding:26px; box-shadow:0 6px 24px rgba(90,33,83,.1); max-width:720px; }
+        .fila { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+        label { display:block; font-weight:700; font-size:.92rem; margin:14px 0 6px; }
+        input[type=text], textarea { width:100%; padding:12px 14px; border:1.5px solid #e2cfd8; border-radius:12px; font:inherit; background:#fffdfe; }
+        textarea { min-height:96px; resize:vertical; }
+        .colores { display:flex; flex-wrap:wrap; gap:10px; }
+        .colores label { margin:0; font-weight:400; display:flex; align-items:center; gap:6px; cursor:pointer; border:1.5px solid #e2cfd8; border-radius:20px; padding:6px 12px; }
+        .colores i { width:16px; height:16px; border-radius:50%; display:inline-block; }
+        .opcion { display:flex; gap:10px; align-items:flex-start; margin-top:16px; font-weight:400; }
+        .opcion input { margin-top:5px; }
+        .contador { font-size:.8rem; color:var(--gris); text-align:right; }
+        .pagar { background:var(--rojo); color:#fff; box-shadow:0 6px 0 var(--rojo2); margin-top:20px; }
+        .pagar[disabled] { background:#c9b6bf; box-shadow:none; cursor:not-allowed; }
+        .nota { font-size:.85rem; color:var(--gris); margin-top:10px; }
+        #gracias { display:none; background:#eafbf0; border:1.5px solid #9bd9b0; border-radius:14px; padding:16px; margin-top:16px; }
+        details { background:#fff; border-radius:14px; padding:14px 18px; margin-bottom:10px; box-shadow:0 2px 10px rgba(90,33,83,.06); }
+        summary { font-weight:700; cursor:pointer; }
+        details p { margin-top:8px; color:var(--gris); }
+        .legal p { font-size:.88rem; color:var(--gris); margin-bottom:8px; max-width:60em; }
+        footer { background:var(--noche); color:#cdbfd0; padding:24px 0; font-size:.88rem; }
+        footer a { color:#fff; }
+        @media (max-width:820px) {
+            .hero .wrap { grid-template-columns:1fr; }
+            .pasos, ul.lista, .precios, .fila { grid-template-columns:1fr; }
+            .movil { width:250px; height:460px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="top"><div class="wrap">
+        <a href="/es/">Guillermo Badia</a>
+        <a class="sec" href="/es/contacto.html">Contacto</a>
+    </div></header>
+
+    <main>
+    <div class="hero"><div class="wrap">
+        <div>
+            <span class="kicker">San Valentín · 14 de febrero</span>
+            <h1>Declárate con un videojuego hecho para vosotros</h1>
+            <p class="lead">Un minijuego de 35 segundos con vuestros nombres: tu pareja atrapa los corazones que le mandas y, al terminar, aparece tu mensaje (y vuestra foto, si quieres). Se regala con un enlace por WhatsApp y se juega en el móvil, sin instalar nada.</p>
+            <a class="cta" href="#pedir">Crear el nuestro</a>
+            <a class="cta ghost" href="demo/">Jugar la demo</a>
+            <p class="precio-hero">Desde 6,99 €, IVA incluido · Enlace privado en menos de 24 h</p>
+        </div>
+        <div class="movil" id="movil">
+            <img src="juego.jpg" width="360" height="640" alt="Demo del juego: corazones que caen sobre una ciudad de noche y un tarro que los recoge">
+            <a class="cta jugar" href="demo/">▶ Jugar: Ana y Luis</a>
+        </div>
+    </div></div>
+
+    <section><div class="wrap">
+        <h2>Cómo funciona</h2>
+        <div class="pasos">
+            <div class="paso"><b>1</b>Escribes los dos nombres, el mensaje que verá al final y eliges color. Si quieres foto, la mandas después por email.</div>
+            <div class="paso"><b>2</b>Pagas de forma segura. En menos de 24 horas te llega por email tu enlace privado.</div>
+            <div class="paso"><b>3</b>Se lo mandas cuando quieras: por WhatsApp, en una tarjeta con un QR o en la cena. Juega, atrapa corazones y descubre tu mensaje.</div>
+        </div>
+    </div></section>
+
+    <section style="background:#fff"><div class="wrap">
+        <h2>Qué recibes</h2>
+        <ul class="lista">
+            <li>Un juego de 35 segundos con vuestros nombres</li>
+            <li>Tu mensaje final, de hasta 300 caracteres</li>
+            <li>Vuestra foto en la pantalla final (opción con foto)</li>
+            <li>Seis colores para elegir</li>
+            <li>Funciona en cualquier móvil y ordenador, sin instalar nada</li>
+            <li>Sin anuncios y sin registro</li>
+            <li>Enlace privado y cifrado: solo lo ve quien lo tenga</li>
+            <li>Se puede jugar las veces que quiera, como mínimo hasta el 14/02/2028</li>
+        </ul>
+    </div></section>
+
+    <section id="pedir"><div class="wrap">
+        <h2>Precio</h2>
+        <div class="precios">
+            <div class="plan"><div class="eur">6,99 €</div><strong>Sin foto</strong><br><small>Nombres, mensaje y color. IVA incluido.</small></div>
+            <div class="plan dest"><div class="eur">9,99 €</div><strong>Con foto</strong><br><small>Todo lo anterior y vuestra foto en el final. IVA incluido.</small></div>
+        </div>
+
+        <h2 style="margin-top:44px">Personaliza el tuyo</h2>
+        <form class="pedido" id="pedido" novalidate>
+            <div class="fila">
+                <div><label for="para">Para (quien lo recibe)</label><input type="text" id="para" maxlength="24" placeholder="Ana" required autocomplete="off"></div>
+                <div><label for="de">De (tu nombre)</label><input type="text" id="de" maxlength="24" placeholder="Luis" required autocomplete="off"></div>
+            </div>
+            <label for="mensaje">Mensaje final</label>
+            <textarea id="mensaje" maxlength="300" placeholder="Contigo hasta los lunes tienen gracia. ¿Quieres ser mi San Valentín?" required></textarea>
+            <div class="contador"><span id="cuenta">0</span>/300</div>
+            <label>Color</label>
+            <div class="colores">
+                <label><input type="radio" name="color" value="rojo" checked><i style="background:#d7263d"></i>Rojo</label>
+                <label><input type="radio" name="color" value="rosa"><i style="background:#e75480"></i>Rosa</label>
+                <label><input type="radio" name="color" value="morado"><i style="background:#7b2cbf"></i>Morado</label>
+                <label><input type="radio" name="color" value="coral"><i style="background:#ff6b5b"></i>Coral</label>
+                <label><input type="radio" name="color" value="dorado"><i style="background:#b8860b"></i>Dorado</label>
+                <label><input type="radio" name="color" value="turquesa"><i style="background:#0f9d9a"></i>Turquesa</label>
+            </div>
+            <label class="opcion"><input type="checkbox" id="foto"> <span>Quiero añadir nuestra foto (+3 €). Tras pagar, responde al email de confirmación con la foto adjunta.</span></label>
+            <button type="submit" class="cta pagar" id="pagar">Pagar 6,99 €</button>
+            <p class="nota" id="notaPago">El pago lo gestiona Lemon Squeezy, que emite la factura. Tu email se pide en el pago y es adonde llegará el enlace.</p>
+            <div id="gracias"><strong>¡Gracias por tu pedido!</strong> En menos de 24 horas te llegará el enlace por email. Si has elegido foto, responde al email de confirmación con ella adjunta.</div>
+        </form>
+        <p class="nota">Para tenerlo el 14 de febrero, pídelo como muy tarde el 13.</p>
+    </div></section>
+
+    <section style="background:#fff"><div class="wrap">
+        <h2>Preguntas frecuentes</h2>
+        <details><summary>¿Tiene que instalar algo?</summary><p>No. Es una página web: abre el enlace en el móvil y juega. Funciona en iPhone, Android y ordenador.</p></details>
+        <details><summary>¿Lo puede ver otra persona?</summary><p>Solo quien tenga el enlace completo. El contenido (nombres, mensaje y foto) está cifrado, y la clave va en el propio enlace, así que no aparece en buscadores ni se puede adivinar. No lo compartas en público si no quieres que se vea.</p></details>
+        <details><summary>¿Cuándo lo recibo?</summary><p>En menos de 24 horas desde el pago (con foto, desde que la recibimos). Normalmente, el mismo día.</p></details>
+        <details><summary>¿Cómo mando la foto?</summary><p>Responde al email de confirmación de la compra con la foto adjunta. Vale cualquier foto del móvil; la recortamos en círculo y le quitamos los datos de ubicación.</p></details>
+        <details><summary>Me he equivocado en el mensaje, ¿se puede cambiar?</summary><p>Sí. Tienes una corrección gratis durante los 7 días siguientes a la entrega: escríbenos respondiendo al email del enlace.</p></details>
+        <details><summary>¿Y si no llega a tiempo?</summary><p>Si no te lo entregamos en 24 horas, te devolvemos el dinero entero si lo pides.</p></details>
+    </div></section>
+
+    <section class="legal"><div class="wrap">
+        <h2 style="font-size:1.2rem">Condiciones y privacidad</h2>
+        <p><strong>Vendedor y pago.</strong> El cobro lo gestiona Lemon Squeezy, que actúa como vendedor de cara al cliente final (<em>Merchant of Record</em>): procesa el pago, calcula el IVA y emite la factura. Este sitio no ve ni guarda datos de tarjeta. El juego lo diseña y personaliza Guillermo Badia.</p>
+        <p><strong>Producto y entrega.</strong> Contenido digital personalizado, entregado como enlace por email en un plazo máximo de 24 horas desde el pago o desde la recepción de la foto.</p>
+        <p><strong>Desistimiento y reembolsos.</strong> Al ser un producto hecho a medida, una vez entregado el enlace no aplica el derecho de desistimiento (art. 103 c) y m) del texto refundido de la Ley General para la Defensa de los Consumidores y Usuarios). Antes de la entrega, o si no se entrega en plazo, puedes pedir el reembolso completo. Si el enlace no funciona, lo arreglamos o te devolvemos el dinero.</p>
+        <p><strong>Tus datos.</strong> Los nombres, el mensaje, la foto y el email se usan solo para crear y entregar el juego. La página se publica cifrada y solo se puede ver con el enlace. La foto original se borra a los 30 días de la entrega, y el juego se mantiene publicado al menos hasta el 14/02/2028 o hasta que pidas retirarlo. No incluyas datos de otra persona sin su permiso. Más detalle en la <a href="/politica-privacidad/">política de privacidad</a>; para cualquier duda o para ejercer tus derechos, usa la página de <a href="/es/contacto.html">contacto</a>.</p>
+    </div></section>
+    </main>
+
+    <footer><div class="wrap">
+        &copy; 2027 Guillermo Badia · <a href="/aviso-legal/">Aviso legal</a> · <a href="/politica-privacidad/">Privacidad</a> · <a href="/cookies/">Cookies</a> · <a href="/es/contacto.html">Contacto</a>
+    </div></footer>
+
+    <script src="https://assets.lemonsqueezy.com/lemon.js" defer></script>
+    <script>
+    (function () {
+        'use strict';
+        // URLs de checkout de Lemon Squeezy. PENDIENTE: pegar aquí las dos URLs "Buy link"
+        // (Share → Checkout URL) de las variantes sin foto y con foto. Mientras estén vacías,
+        // el botón sale desactivado como «Muy pronto».
+        var CHECKOUT = {
+            sinFoto: '',
+            conFoto: ''
+        };
+        var $ = function (id) { return document.getElementById(id); };
+        var form = $('pedido'), pagar = $('pagar');
+
+        // Demo incrustada en escritorio; en móvil, el póster abre la demo a pantalla completa
+        // (un iframe con el juego bloquearía el scroll táctil de la página).
+        if (window.matchMedia('(min-width: 821px) and (pointer: fine)').matches) {
+            $('movil').innerHTML = '<iframe src="demo/" title="Demo jugable: Ana y Luis" loading="lazy"></iframe>';
+        }
+
+        function precio() { return $('foto').checked ? '9,99 €' : '6,99 €'; }
+        function url() { return $('foto').checked ? CHECKOUT.conFoto : CHECKOUT.sinFoto; }
+        function refrescar() {
+            $('cuenta').textContent = $('mensaje').value.length;
+            if (url()) { pagar.disabled = false; pagar.textContent = 'Pagar ' + precio(); }
+            else { pagar.disabled = true; pagar.textContent = 'Muy pronto · ' + precio(); $('notaPago').textContent = 'Estamos abriendo los pedidos. Vuelve en unos días.'; }
+        }
+        form.addEventListener('input', refrescar);
+        refrescar();
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var para = $('para').value.trim(), de = $('de').value.trim(), msg = $('mensaje').value.trim();
+            if (!para || !de || !msg) { alert('Rellena los dos nombres y el mensaje.'); return; }
+            if (!url()) return;
+            var color = form.querySelector('input[name=color]:checked').value;
+            var u = new URL(url());
+            u.searchParams.set('embed', '1');
+            u.searchParams.set('checkout[custom][para]', para);
+            u.searchParams.set('checkout[custom][de]', de);
+            u.searchParams.set('checkout[custom][mensaje]', msg);
+            u.searchParams.set('checkout[custom][color]', color);
+            u.searchParams.set('checkout[custom][foto]', $('foto').checked ? 'si' : 'no');
+            if (window.LemonSqueezy && window.LemonSqueezy.Url) {
+                window.LemonSqueezy.Url.Open(u.toString());
+            } else {
+                window.location.href = u.toString();
+            }
+        });
+
+        window.addEventListener('load', function () {
+            if (!window.createLemonSqueezy) return;
+            window.createLemonSqueezy();
+            window.LemonSqueezy.Setup({
+                eventHandler: function (ev) {
+                    if (ev && ev.event === 'Checkout.Success') { $('gracias').style.display = 'block'; }
+                }
+            });
+        });
+    })();
+    </script>
+</body>
+</html>
