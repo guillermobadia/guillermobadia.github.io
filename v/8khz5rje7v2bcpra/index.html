@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1c0f33">
+<title>Un regalo para ti ❤</title>
+<style>
+  :root{--primario:#d7263d;--secundario:#ffd166;}
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+  html,body{height:100%;overflow:hidden;font-family:"Arial Black",Arial,sans-serif;color:#fff;
+    background:#1c0f33 linear-gradient(#1c0f33,#5a2153 55%,#c2466b);}
+  #game{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block;}
+  .screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:20px;background:rgba(28,8,36,.45);backdrop-filter:blur(2px);overflow-y:auto;}
+  .hidden{display:none!important;}
+  .card{background:rgba(255,250,252,.97);color:#2b1a2e;border-radius:24px;padding:24px 22px 20px;
+    width:min(420px,92vw);box-shadow:inset 0 8px 0 var(--primario),0 18px 50px rgba(0,0,0,.45);}
+  .pareja{font-family:Georgia,serif;font-style:italic;font-size:15px;color:var(--primario);letter-spacing:.5px;margin-bottom:8px;}
+  h1{font-size:clamp(23px,6.6vw,32px);line-height:1.12;color:var(--primario);}
+  p{font-family:Arial,sans-serif;font-weight:bold;font-size:15px;line-height:1.5;margin-top:12px;color:#5a4a5e;}
+  #foto{width:min(170px,42vw);height:min(170px,42vw);object-fit:cover;border-radius:50%;display:block;margin:2px auto 12px;
+    border:5px solid var(--secundario);box-shadow:0 0 0 3px var(--primario),0 10px 26px rgba(0,0,0,.3);}
+  .msg{font-family:Georgia,serif;font-weight:normal;font-style:italic;font-size:clamp(19px,5.4vw,24px);color:#2b1a2e;}
+  .firma{font-family:Georgia,serif;font-style:italic;font-size:17px;color:var(--primario);margin-top:10px;}
+  .btn{display:inline-block;margin-top:18px;padding:15px 30px;border:0;border-radius:40px;cursor:pointer;
+    font-family:"Arial Black",Arial,sans-serif;font-size:18px;text-decoration:none;
+    background:var(--primario);color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.25);}
+  .btn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.25);}
+  .btn.sec{background:transparent;color:var(--primario);box-shadow:none;font-size:14px;padding:10px 16px;margin-top:6px;}
+  #hud{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;
+    padding:max(12px,env(safe-area-inset-top)) 16px 0;pointer-events:none;}
+  .pill{background:rgba(0,0,0,.4);border:2px solid var(--secundario);border-radius:30px;padding:6px 14px;font-size:18px;}
+  #sound{position:fixed;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:5;background:rgba(0,0,0,.35);
+    border:0;border-radius:50%;width:42px;height:42px;font-size:20px;cursor:pointer;}
+  .hecho{font:bold 11px Arial;color:#9a8b9e;margin-top:10px;}
+  .hecho a{color:#9a8b9e;}
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div id="hud" class="hidden">
+  <div class="pill">❤ <span id="score">0</span></div>
+  <div class="pill">⏱ <span id="time">0</span></div>
+</div>
+
+<div id="menu" class="screen hidden">
+  <div class="card">
+    <div class="pareja" id="parejaMenu"></div>
+    <h1 id="titulo"></h1>
+    <p id="instrucciones"></p>
+    <button id="play" class="btn">¡JUGAR!</button>
+    <p style="font-size:12px;color:#9a8b9e">Arrastra el dedo o usa las flechas ← →</p>
+  </div>
+</div>
+
+<div id="final" class="screen hidden">
+  <div class="card">
+    <div class="pareja" id="pareja"></div>
+    <img id="foto" alt="">
+    <p class="msg" id="mensaje"></p>
+    <p class="firma">— <span id="firma"></span></p>
+    <p id="finalScore" style="font-size:13px"></p>
+    <a id="cta" class="btn" target="_blank" rel="noopener"></a>
+    <br><button id="again" class="btn sec">↻ Volver a jugar</button>
+    <p class="hecho"><a href="https://guillermobadia.com/es/sanvalentin/" target="_blank" rel="noopener">¿Quieres regalar uno?</a></p>
+  </div>
+</div>
+
+<button id="sound" aria-label="Sonido">🔊</button>
+<script>window.DECLARACION_CIFRADA={"iv":"s8wWfebR42iGqU_l","ct":"KyABVWigpGbR_JzZc0gaXF5rGEIz4RsMWPQLpeG62ee0GujbB4AWY4bI38nEWNDjAo3-ezUOD0Yv1szolTbQGp9FGFFDvOn1kNjMOp-WwTdwevH-n_ty2pjQnt4Kgxc-IHpygi2ppghuCcNGFyinDPttgVe597Nf6g_nRcBmRneyiergpI0PPKf2GlnP7n71uMHvZ1OsmBlklZ8TgA_GNbdRX-WyaSuQ50iktYFsB3ZZMk7DPdDj6EpohvfWAzhHBQ"};</script>
+<script>
+(function(){
+"use strict";
+
+/* ================= SONIDO (WebAudio ligero, sin ficheros) =================
+   Mismo motor de pitidos que Atrapa Mi Paguita, con melodía propia de San Valentín. */
+let AC = null, on = true, musTimer = null, step = 0, playing = () => false;
+
+function setPlaying(fn){ playing = fn; }
+function toggleSound(){ on = !on; return on; }
+function soundOn(){ return on; }
+function initAudio(){
+  if (AC) return;
+  try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { AC = null; }
+}
+
+function note(f, dur, type, vol, slide){
+  if (!AC || !on) return;
+  try {
+    const o = AC.createOscillator(), g = AC.createGain();
+    o.type = type || "square"; o.frequency.value = f;
+    if (slide) o.frequency.exponentialRampToValueAtTime(slide, AC.currentTime + dur);
+    g.gain.setValueAtTime(vol || 0.05, AC.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.0001, AC.currentTime + dur);
+    o.connect(g); g.connect(AC.destination);
+    o.start(); o.stop(AC.currentTime + dur);
+  } catch (e) {}
+}
+
+/* melodía original en Fa mayor, aire de vals lento (0 = silencio) */
+const MEL = [698.5,0,880,0, 1046.5,0,880,0, 932.3,0,784,0, 698.5,0,0,0,
+             587.3,0,698.5,0, 880,0,784,0, 698.5,0,659.3,0, 698.5,0,0,0];
+const BAS = [174.6,0,0,0, 116.5,0,0,0, 130.8,0,0,0, 174.6,0,0,0];
+
+function tick(){
+  if (!AC || !on || !playing()) return;
+  const m = MEL[step % MEL.length], b = BAS[step % BAS.length];
+  if (m) note(m, 0.32, "sine", 0.045);
+  if (b) note(b, 0.5, "triangle", 0.04);
+  step++;
+}
+function startMusic(){ if (!musTimer) musTimer = setInterval(tick, 190); }
+
+const sfx = {
+  heart:  () => note(784, 0.1, "sine", 0.06, 1175),
+  rose:   () => note(659.3, 0.12, "triangle", 0.06, 988),
+  gold:   () => { note(1046.5, 0.1, "triangle", 0.05); setTimeout(() => note(1568, 0.16, "triangle", 0.05), 80); },
+  broken: () => note(220, 0.2, "sawtooth", 0.03, 140),
+  end:    () => { [698.5, 880, 1046.5, 1396.9].forEach((f, i) => setTimeout(() => note(f, 0.35, "sine", 0.06), i * 150)); },
+};
+
+"use strict";
+
+
+/* ================= CONFIGURACIÓN =================
+   Orden de prioridad:
+   1) window.DECLARACION_CONFIG (incrustado por build.mjs → funciona con file://)
+   2) config.json junto al index.html (cuando se sirve por http)
+   En los textos, {para} y {de} se sustituyen por los nombres.                    */
+const PALETAS = {
+  rojo:    ["#d7263d", "#ffd166"],
+  rosa:    ["#e75480", "#ffe3ec"],
+  morado:  ["#7b2cbf", "#f7b2ff"],
+  coral:   ["#ff6b5b", "#ffe29a"],
+  dorado:  ["#b8860b", "#fff1c1"],
+  turquesa:["#0f9d9a", "#ffd6e0"],
+};
+const DEFAULTS = {
+  para: "Ana",
+  de: "Luis",
+  color: "rojo",
+  colorPrimario: "",
+  colorSecundario: "",
+  titulo: "{para}, atrapa mis corazones",
+  instrucciones: "Mueve el tarro y atrapa todos los corazones que te manda {de}. Esquiva los rotos. Al final hay una sorpresa.",
+  mensajeFinal: "Feliz San Valentín.",
+  foto: "",
+  textoBoton: "",
+  urlDestino: "",
+  duracionSegundos: 35,
+};
+
+/* Pedidos reales: config cifrada con AES-GCM; la clave va en el fragmento (#) de la URL,
+   que el navegador no envía al servidor → en el repo público solo hay texto cifrado. */
+const b64u = s => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4)), ch => ch.charCodeAt(0));
+async function decrypt(box){
+  const k = location.hash.slice(1).split("&")[0];
+  if (!k || !(crypto && crypto.subtle)) throw new Error("sin clave");
+  const key = await crypto.subtle.importKey("raw", b64u(k), "AES-GCM", false, ["decrypt"]);
+  const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64u(box.iv) }, key, b64u(box.ct));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+async function loadConfig(){
+  let c = DEFAULTS;
+  if (window.DECLARACION_CIFRADA){
+    try { c = { ...DEFAULTS, ...(await decrypt(window.DECLARACION_CIFRADA)) }; }
+    catch (e){ return null; }
+  }
+  else if (window.DECLARACION_CONFIG) c = { ...DEFAULTS, ...window.DECLARACION_CONFIG };
+  else {
+    try {
+      const r = await fetch("config.json", { cache: "no-store" });
+      if (r.ok) c = { ...DEFAULTS, ...(await r.json()) };
+    } catch (e) {}
+  }
+  const pal = PALETAS[c.color] || PALETAS.rojo;
+  const hex = v => /^#[0-9a-f]{6}$/i.test(v || "");
+  c.colorPrimario = hex(c.colorPrimario) ? c.colorPrimario : pal[0];
+  c.colorSecundario = hex(c.colorSecundario) ? c.colorSecundario : pal[1];
+  c.duracionSegundos = Math.max(20, Math.min(60, Number(c.duracionSegundos) || 35));
+  const fill = s => String(s || "").replaceAll("{para}", c.para).replaceAll("{de}", c.de);
+  c.titulo = fill(c.titulo); c.instrucciones = fill(c.instrucciones); c.mensajeFinal = fill(c.mensajeFinal);
+  return c;
+}
+
+const $ = id => document.getElementById(id);
+const cv = $("game"), ctx = cv.getContext("2d");
+let W = 0, H = 0, DPR = 1;
+function resize(){
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  W = cv.clientWidth; H = cv.clientHeight;
+  cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  buildSprites();
+}
+
+/* ================= SPRITES (dibujados una vez en canvas, arte propio) ================= */
+let CFG = DEFAULTS, S = {}, U = 40; // U = unidad de tamaño según pantalla
+function sprite(size, draw){
+  const c = document.createElement("canvas");
+  c.width = c.height = Math.round(size * DPR);
+  const x = c.getContext("2d"); x.scale(DPR, DPR); draw(x, size); return c;
+}
+function heartPath(x, cx, cy, s){
+  // corazón centrado en (cx, cy) de ancho ~s
+  const w = s / 2;
+  x.beginPath();
+  x.moveTo(cx, cy + w * 0.9);
+  x.bezierCurveTo(cx - w * 1.5, cy - w * 0.1, cx - w * 0.75, cy - w * 1.25, cx, cy - w * 0.45);
+  x.bezierCurveTo(cx + w * 0.75, cy - w * 1.25, cx + w * 1.5, cy - w * 0.1, cx, cy + w * 0.9);
+  x.closePath();
+}
+function heart(color, glow){
+  return sprite(U, (x, s) => {
+    const g = x.createRadialGradient(s * 0.38, s * 0.35, s * 0.03, s / 2, s / 2, s * 0.55);
+    g.addColorStop(0, "#ffffff"); g.addColorStop(0.22, color); g.addColorStop(1, shade(color, -0.35));
+    if (glow){ x.shadowColor = glow; x.shadowBlur = s * 0.3; }
+    x.fillStyle = g; heartPath(x, s / 2, s * 0.52, s * 0.78); x.fill();
+  });
+}
+function brokenHeart(){
+  return sprite(U, (x, s) => {
+    x.save(); heartPath(x, s / 2, s * 0.52, s * 0.78); x.clip();
+    x.fillStyle = "#5b5566"; x.fillRect(0, 0, s, s);
+    x.fillStyle = "#7a7386"; x.fillRect(0, 0, s / 2, s);
+    x.restore();
+    x.strokeStyle = "#1d1a24"; x.lineWidth = s * 0.07; x.lineJoin = "round";
+    x.beginPath(); x.moveTo(s * 0.5, s * 0.3); x.lineTo(s * 0.42, s * 0.45); x.lineTo(s * 0.56, s * 0.56);
+    x.lineTo(s * 0.46, s * 0.7); x.lineTo(s * 0.5, s * 0.86); x.stroke();
+  });
+}
+function rose(){
+  return sprite(U, (x, s) => {
+    x.strokeStyle = "#2f8f46"; x.lineWidth = s * 0.07; x.lineCap = "round";
+    x.beginPath(); x.moveTo(s * 0.5, s * 0.5); x.quadraticCurveTo(s * 0.44, s * 0.75, s * 0.52, s * 0.95); x.stroke();
+    x.fillStyle = "#3fa55a"; x.beginPath(); x.ellipse(s * 0.38, s * 0.74, s * 0.12, s * 0.05, -0.6, 0, 7); x.fill();
+    const c = CFG.colorPrimario;
+    x.fillStyle = shade(c, -0.3); x.beginPath(); x.arc(s * 0.5, s * 0.36, s * 0.24, 0, 7); x.fill();
+    x.fillStyle = c; x.beginPath(); x.arc(s * 0.44, s * 0.34, s * 0.16, 0, 7); x.arc(s * 0.58, s * 0.36, s * 0.15, 0, 7); x.fill();
+    x.strokeStyle = shade(c, -0.45); x.lineWidth = s * 0.035;
+    x.beginPath(); x.arc(s * 0.5, s * 0.35, s * 0.08, 0.3, 5.5); x.stroke();
+    x.beginPath(); x.arc(s * 0.5, s * 0.35, s * 0.15, 2.5, 6.9); x.stroke();
+  });
+}
+function jar(){
+  const w = U * 2.2, h = U * 1.7;
+  const c = document.createElement("canvas"); c.width = w * DPR; c.height = h * DPR;
+  const x = c.getContext("2d"); x.scale(DPR, DPR);
+  // cuerpo de cristal
+  x.fillStyle = "rgba(255,255,255,.22)"; x.strokeStyle = "rgba(255,255,255,.85)"; x.lineWidth = U * 0.07;
+  roundRect(x, w * 0.08, h * 0.16, w * 0.84, h * 0.8, U * 0.35); x.fill(); x.stroke();
+  // boca del tarro
+  x.fillStyle = CFG.colorSecundario; roundRect(x, w * 0.04, h * 0.06, w * 0.92, h * 0.14, U * 0.1); x.fill();
+  // etiqueta con corazón
+  x.fillStyle = CFG.colorPrimario; roundRect(x, w * 0.26, h * 0.42, w * 0.48, h * 0.36, U * 0.1); x.fill();
+  x.fillStyle = "#fff"; heartPath(x, w * 0.5, h * 0.6, h * 0.24); x.fill();
+  // brillo
+  x.strokeStyle = "rgba(255,255,255,.6)"; x.lineWidth = U * 0.06;
+  x.beginPath(); x.moveTo(w * 0.17, h * 0.34); x.lineTo(w * 0.17, h * 0.78); x.stroke();
+  return c;
+}
+function bokeh(){
+  return sprite(14, (x, s) => { x.fillStyle = "rgba(255,200,220,.9)"; heartPath(x, s / 2, s * 0.52, s * 0.8); x.fill(); });
+}
+/* fondo: ciudad al anochecer con guirnaldas, dibujado una vez por tamaño (semilla fija → siempre igual) */
+function background(){
+  const c = document.createElement("canvas"); c.width = W * DPR; c.height = H * DPR;
+  const x = c.getContext("2d"); x.scale(DPR, DPR);
+  let seed = 14; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const sky = x.createLinearGradient(0, 0, 0, H);
+  sky.addColorStop(0, "#1c0f33"); sky.addColorStop(0.55, "#5a2153"); sky.addColorStop(1, "#c2466b");
+  x.fillStyle = sky; x.fillRect(0, 0, W, H);
+  for (let i = 0; i < 70; i++){ x.globalAlpha = 0.25 + rnd() * 0.6; x.fillStyle = "#fff"; x.fillRect(rnd() * W, rnd() * H * 0.5, 1.5, 1.5); }
+  x.globalAlpha = 1;
+  // luna
+  const mx = W * 0.2, my = H * 0.13, mr = Math.min(W, H) * 0.055;
+  x.fillStyle = "rgba(255,226,236,.14)"; x.beginPath(); x.arc(mx, my, mr * 2.2, 0, 7); x.fill();
+  x.fillStyle = "#ffe8ef"; x.beginPath(); x.arc(mx, my, mr, 0, 7); x.fill();
+  // edificios con ventanas
+  const base = H * 0.84, bw = Math.max(40, W / 8);
+  for (let px2 = -bw * 0.2; px2 < W; px2 += bw * (0.9 + rnd() * 0.3)){
+    const w = bw * (0.7 + rnd() * 0.35), h = H * (0.16 + rnd() * 0.2), top = base - h;
+    x.fillStyle = ["#2a1433", "#331a3d", "#24122e", "#3a1c3a"][(rnd() * 4) | 0];
+    x.fillRect(px2, top, w, h + H);
+    x.fillStyle = "#ffcf87";
+    for (let wy = top + 10; wy < base - 12; wy += 16) for (let wx = px2 + 7; wx < px2 + w - 10; wx += 13)
+      if (rnd() < 0.35) x.fillRect(wx, wy, 6, 8);
+  }
+  // guirnalda de luces entre tejados
+  x.strokeStyle = "rgba(255,255,255,.35)"; x.lineWidth = 1;
+  for (let k = 0; k < 2; k++){
+    const y0 = H * (0.56 + k * 0.08); x.beginPath(); x.moveTo(0, y0); x.quadraticCurveTo(W / 2, y0 + H * 0.06, W, y0); x.stroke();
+    for (let i = 1; i < 14; i++){
+      const t = i / 14, yy = (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * (y0 + H * 0.06) + t * t * y0;
+      x.fillStyle = i % 2 ? "#ffd166" : "#ff8fab"; x.shadowColor = x.fillStyle; x.shadowBlur = 8;
+      x.beginPath(); x.arc(W * t, yy + 3, 2.4, 0, 7); x.fill();
+    }
+    x.shadowBlur = 0;
+  }
+  // suelo
+  x.fillStyle = "#1a0d22"; x.fillRect(0, base, W, H - base);
+  return c;
+}
+function buildSprites(){
+  U = Math.max(34, Math.min(W, H) * 0.085);
+  S = { bg: background(),
+    hearts: [heart(CFG.colorPrimario), heart("#ff4d6d"), heart("#ff8fab"), heart(CFG.colorSecundario === "#ffffff" ? "#ff4d6d" : shade(CFG.colorPrimario, 0.3))],
+    gold: heart("#ffc83d", "#fff0a8"), rose: rose(), broken: brokenHeart(),
+    jar: jar(), bokeh: bokeh(),
+  };
+}
+
+/* ================= UTILIDADES ================= */
+function roundRect(x, a, b, w, h, r){ x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r);
+  x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); }
+function shade(hex, k){
+  const n = parseInt(String(hex).replace("#", ""), 16);
+  let r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+  const f = v => Math.max(0, Math.min(255, Math.round(k < 0 ? v * (1 + k) : v + (255 - v) * k)));
+  return `rgb(${f(r)},${f(g)},${f(b)})`;
+}
+
+/* ================= ESTADO DE JUEGO (pooling, sin allocations en el bucle) ================= */
+const ITEMS = [];
+for (let i = 0; i < 40; i++) ITEMS.push({ on: false, x: 0, y: 0, vy: 0, rot: 0, vr: 0, kind: 0, img: null, pts: 0 });
+const BOKEH = [];
+for (let i = 0; i < 26; i++) BOKEH.push({ x: Math.random(), y: Math.random(), v: 0.015 + Math.random() * 0.03, d: Math.random() * 6 });
+const POPS = [];
+for (let i = 0; i < 12; i++) POPS.push({ on: false, x: 0, y: 0, t: 0, txt: "" });
+const BURST = []; // lluvia de corazones de la pantalla final
+for (let i = 0; i < 60; i++) BURST.push({ on: false, x: 0, y: 0, vx: 0, vy: 0, s: 0, t: 0 });
+
+let state = "menu", score = 0, caught = 0, timeLeft = 0, spawnT = 0, last = 0;
+let px = 0.5, targetX = 0.5;
+setPlaying(() => state === "play");
+
+// kind: 0 corazón (10), 1 dorado (30), 2 rosa (15), 3 roto (-15)
+function spawn(){
+  const it = ITEMS.find(i => !i.on); if (!it) return;
+  const r = Math.random();
+  if (r < 0.1){ it.kind = 1; it.img = S.gold; it.pts = 30; }
+  else if (r < 0.3){ it.kind = 2; it.img = S.rose; it.pts = 15; }
+  else if (r < 0.42){ it.kind = 3; it.img = S.broken; it.pts = -15; }
+  else { it.kind = 0; it.img = S.hearts[(Math.random() * S.hearts.length) | 0]; it.pts = 10; }
+  const elapsed = CFG.duracionSegundos - timeLeft;
+  it.on = true; it.x = U * 0.6 + Math.random() * (W - U * 1.2); it.y = -U;
+  it.vy = H * (0.2 + Math.random() * 0.1 + elapsed * 0.006) * (it.kind === 1 ? 1.3 : 1);
+  it.rot = 0; it.vr = (Math.random() - 0.5) * 1.6;
+}
+function pop(x, y, txt){ const p = POPS.find(p => !p.on); if (p){ p.on = true; p.x = x; p.y = y; p.t = 0; p.txt = txt; } }
+function burst(){
+  for (const b of BURST){ b.on = true; b.x = W * (0.2 + Math.random() * 0.6); b.y = H * 0.55;
+    b.vx = (Math.random() - 0.5) * W * 0.9; b.vy = -H * (0.5 + Math.random() * 0.7); b.s = U * (0.3 + Math.random() * 0.5); b.t = 0; }
+}
+
+function update(dt){
+  for (const f of BOKEH){ f.y -= f.v * dt; f.d += dt; if (f.y < -0.03){ f.y = 1.03; f.x = Math.random(); } }
+  for (const p of POPS) if (p.on){ p.t += dt; p.y -= 40 * dt; if (p.t > 0.8) p.on = false; }
+  for (const b of BURST) if (b.on){ b.t += dt; b.vy += H * 0.9 * dt; b.x += b.vx * dt; b.y += b.vy * dt; if (b.t > 2.4) b.on = false; }
+  if (state !== "play") return;
+  timeLeft -= dt;
+  if (timeLeft <= 0){ timeLeft = 0; finish(); return; }
+  spawnT -= dt;
+  if (spawnT <= 0){ spawn(); const elapsed = CFG.duracionSegundos - timeLeft; spawnT = Math.max(0.3, 0.7 - elapsed * 0.012); }
+  px += (targetX - px) * Math.min(1, dt * 14);
+  const sw = S.jar.width / DPR, sh = S.jar.height / DPR;
+  const sx = px * W, sy = H - sh * 0.95 - safeBottom();
+  for (const it of ITEMS){
+    if (!it.on) continue;
+    it.y += it.vy * dt; it.rot += it.vr * dt;
+    if (it.y > sy && it.y < sy + sh * 0.5 && Math.abs(it.x - sx) < sw * 0.45){
+      it.on = false;
+      score = Math.max(0, score + it.pts);
+      if (it.kind !== 3) caught++;
+      pop(it.x, sy, it.pts > 0 ? "+" + it.pts : String(it.pts));
+      (it.kind === 1 ? sfx.gold : it.kind === 2 ? sfx.rose : it.kind === 3 ? sfx.broken : sfx.heart)();
+      if (navigator.vibrate) try { navigator.vibrate(it.kind === 3 ? 40 : 12); } catch (e) {}
+    } else if (it.y > H + U){ it.on = false; }
+  }
+  $("score").textContent = caught;
+  $("time").textContent = Math.ceil(timeLeft);
+}
+function safeBottom(){ return Math.min(24, H * 0.03); }
+
+function draw(){
+  ctx.drawImage(S.bg, 0, 0, W, H);
+  for (const f of BOKEH){
+    const s = 8 + f.v * 300;
+    ctx.globalAlpha = 0.18 + f.v * 6;
+    ctx.drawImage(S.bokeh, f.x * W + Math.sin(f.d) * 14, f.y * H, s, s);
+  }
+  ctx.globalAlpha = 1;
+  for (const it of ITEMS){
+    if (!it.on) continue;
+    ctx.save(); ctx.translate(it.x, it.y); ctx.rotate(Math.sin(it.rot) * 0.35);
+    ctx.drawImage(it.img, -U / 2, -U / 2, U, U); ctx.restore();
+  }
+  if (state === "play"){
+    const sw = S.jar.width / DPR, sh = S.jar.height / DPR;
+    ctx.drawImage(S.jar, px * W - sw / 2, H - sh - safeBottom(), sw, sh);
+  }
+  for (const b of BURST){ if (!b.on) continue; ctx.globalAlpha = Math.max(0, 1 - b.t / 2.4); ctx.drawImage(S.hearts[0], b.x - b.s / 2, b.y - b.s / 2, b.s, b.s); }
+  ctx.globalAlpha = 1;
+  ctx.font = `bold ${Math.round(U * 0.5)}px Arial`; ctx.textAlign = "center";
+  for (const p of POPS){
+    if (!p.on) continue;
+    ctx.globalAlpha = 1 - p.t / 0.8; ctx.fillStyle = p.txt[0] === "-" ? "#c9c3d6" : "#ffe3ec";
+    ctx.strokeStyle = "rgba(40,0,30,.8)"; ctx.lineWidth = 4;
+    ctx.strokeText(p.txt, p.x, p.y); ctx.fillText(p.txt, p.x, p.y);
+  }
+  ctx.globalAlpha = 1;
+}
+
+function loop(t){
+  const dt = Math.min(0.05, (t - last) / 1000 || 0); last = t;
+  update(dt); draw(); requestAnimationFrame(loop);
+}
+
+/* ================= FLUJO DE PANTALLAS ================= */
+function show(id){ for (const s of ["menu", "hud", "final"]) $(s).classList.toggle("hidden", s !== id && !(id === "play" && s === "hud")); }
+function start(){
+  initAudio(); startMusic();
+  score = 0; caught = 0; timeLeft = CFG.duracionSegundos; spawnT = 0.3; px = targetX = 0.5;
+  for (const it of ITEMS) it.on = false;
+  state = "play"; show("play"); document.body.classList.add("jugando");
+}
+function finish(){
+  state = "final"; sfx.end(); document.body.classList.remove("jugando");
+  for (const it of ITEMS) it.on = false;
+  $("finalScore").textContent = `Has atrapado ${caught} ${caught === 1 ? "corazón" : "corazones"} · ${score} puntos`;
+  burst(); show("final");
+}
+
+/* ================= INPUT: arrastrar (táctil/ratón) + flechas ================= */
+function pointer(e){ if (state !== "play") return; const r = cv.getBoundingClientRect(); targetX = Math.max(0.06, Math.min(0.94, (e.clientX - r.left) / r.width)); }
+cv.addEventListener("pointermove", pointer);
+cv.addEventListener("pointerdown", pointer);
+cv.addEventListener("touchmove", e => e.preventDefault(), { passive: false });
+const keys = {};
+window.addEventListener("keydown", e => { keys[e.key] = true; });
+window.addEventListener("keyup", e => { keys[e.key] = false; });
+setInterval(() => {
+  if (state !== "play") return;
+  if (keys.ArrowLeft || keys.a || keys.A) targetX = Math.max(0.06, targetX - 0.035);
+  if (keys.ArrowRight || keys.d || keys.D) targetX = Math.min(0.94, targetX + 0.035);
+}, 16);
+
+/* ================= ARRANQUE ================= */
+function esc(s){ return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+function safeUrl(u){ try { const p = new URL(u, location.href); return /^(https?:|mailto:|tel:)$/.test(p.protocol) ? p.href : ""; } catch (e) { return ""; } }
+
+loadConfig().then(cfg => {
+  if (!cfg){
+    $("titulo").textContent = "Este enlace está incompleto";
+    $("instrucciones").textContent = "Abre el enlace completo que te han enviado, sin recortar la parte que va después del símbolo #.";
+    $("play").remove(); $("parejaMenu").textContent = "❤"; show("menu"); return;
+  }
+  CFG = cfg;
+  const root = document.documentElement.style;
+  root.setProperty("--primario", CFG.colorPrimario);
+  root.setProperty("--secundario", CFG.colorSecundario);
+  document.title = `Para ${CFG.para}, de ${CFG.de} ❤`;
+  $("titulo").textContent = CFG.titulo;
+  $("instrucciones").textContent = CFG.instrucciones;
+  $("parejaMenu").textContent = `${CFG.para} ❤ ${CFG.de}`;
+  $("pareja").textContent = `${CFG.para} ❤ ${CFG.de}`;
+  $("firma").textContent = CFG.de;
+  $("mensaje").innerHTML = esc(CFG.mensajeFinal).replace(/\n/g, "<br>");
+  const foto = $("foto");
+  if (CFG.foto){ foto.src = CFG.foto; foto.alt = `${CFG.para} y ${CFG.de}`; } else foto.remove();
+  const cta = $("cta"), url = CFG.urlDestino && safeUrl(CFG.urlDestino);
+  if (url && CFG.textoBoton){ cta.textContent = CFG.textoBoton; cta.href = url; } else cta.remove();
+  resize();
+  $("play").onclick = start; $("again").onclick = start;
+  $("sound").onclick = () => { initAudio(); $("sound").textContent = toggleSound() ? "🔊" : "🔇"; };
+  $("sound").textContent = soundOn() ? "🔊" : "🔇";
+  show("menu"); requestAnimationFrame(loop);
+});
+window.addEventListener("resize", () => { if (S.jar) resize(); });
+
+})();
+</script>
+</body>
+</html>
